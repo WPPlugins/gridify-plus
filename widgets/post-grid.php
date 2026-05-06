@@ -34,7 +34,13 @@ class Post_Grid extends Widget_Base {
     //     return ['gridify-plus'];
     // }
     public function get_style_depends() {
-        return ['post-grid'];
+        return ['gridify-plus-post-grid'];
+    }
+
+    public function get_script_depends() {
+        // Never call get_settings_for_display() here — Elementor resolves dependencies
+        // before the widget is initialized and it fatals the editor (HTTP 500).
+        return array( 'gridify-plus-load-more' );
     }
     protected function register_controls() {
         /**
@@ -179,15 +185,128 @@ class Post_Grid extends Widget_Base {
         );
 
         $this->add_control(
-            'show_pagination',
+            'ignore_sticky_posts',
             [
-                'label' => esc_html__('Show Pagination', 'gridify-plus'),
-                'type'  => Controls_Manager::SWITCHER,
+                'label'       => esc_html__('Ignore Sticky Posts', 'gridify-plus'),
+                'type'        => Controls_Manager::SWITCHER,
+                'default'     => 'yes',
+                'description' => esc_html__('Turn off to let sticky posts behave like the main blog loop.', 'gridify-plus'),
+                'separator'   => 'before',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_display_elements',
+            [
+                'label' => esc_html__('Display Elements', 'gridify-plus'),
+                'tab'   => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'show_image',
+            [
+                'label'   => esc_html__('Show Featured Image', 'gridify-plus'),
+                'type'    => Controls_Manager::SWITCHER,
                 'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'show_title',
+            [
+                'label'   => esc_html__('Show Title', 'gridify-plus'),
+                'type'    => Controls_Manager::SWITCHER,
+                'default' => 'yes',
+            ]
+        );
+
+        $this->add_control(
+            'show_post_date',
+            [
+                'label'     => esc_html__('Show Date', 'gridify-plus'),
+                'type'      => Controls_Manager::SWITCHER,
                 'separator' => 'before',
             ]
         );
 
+        $this->add_control(
+            'show_excerpt',
+            [
+                'label'     => esc_html__('Show Excerpt', 'gridify-plus'),
+                'type'      => Controls_Manager::SWITCHER,
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'excerpt_length',
+            [
+                'label'     => esc_html__('Excerpt Words', 'gridify-plus'),
+                'type'      => Controls_Manager::NUMBER,
+                'default'   => 20,
+                'condition' => [
+                    'show_excerpt' => 'yes',
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'show_author_block',
+            [
+                'label'     => esc_html__('Show Author Row', 'gridify-plus'),
+                'type'      => Controls_Manager::SWITCHER,
+                'default'   => 'yes',
+                'separator' => 'before',
+            ]
+        );
+
+        $this->add_control(
+            'show_category',
+            [
+                'label'   => esc_html__('Show Category Badge', 'gridify-plus'),
+                'type'    => Controls_Manager::SWITCHER,
+                'default' => 'yes',
+            ]
+        );
+
+        $this->end_controls_section();
+
+        $this->start_controls_section(
+            'section_content_pagination',
+            [
+                'label' => esc_html__('Pagination', 'gridify-plus'),
+                'tab'   => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+
+        $this->add_control(
+            'pagination_type',
+            [
+                'label'   => esc_html__('Pagination Type', 'gridify-plus'),
+                'type'    => Controls_Manager::SELECT,
+                'default' => 'numbers',
+                'options' => [
+                    'numbers'   => esc_html__('Page Numbers', 'gridify-plus'),
+                    'load_more' => esc_html__('Load More (AJAX)', 'gridify-plus'),
+                    'none'      => esc_html__('None', 'gridify-plus'),
+                ],
+            ]
+        );
+
+        $this->add_control(
+            'load_more_button_text',
+            [
+                'label'     => esc_html__('Load More Button Text', 'gridify-plus'),
+                'type'      => Controls_Manager::TEXT,
+                'default'   => esc_html__('Load more', 'gridify-plus'),
+                'condition' => [
+                    'pagination_type' => 'load_more',
+                ],
+            ]
+        );
 
         $this->end_controls_section();
         $this->start_controls_section(
@@ -341,6 +460,7 @@ class Post_Grid extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'image_shadow',
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor Group_Control API key, not WP_Query exclusion.
                 'exclude'  => [
                     'shadow_position',
                 ],
@@ -379,6 +499,7 @@ class Post_Grid extends Widget_Base {
             Group_Control_Box_Shadow::get_type(),
             [
                 'name'     => 'image_hover_shadow',
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor Group_Control API key, not WP_Query exclusion.
                 'exclude'  => [
                     'shadow_position',
                 ],
@@ -710,7 +831,7 @@ class Post_Grid extends Widget_Base {
                 'label'     => esc_html__('Pagination', 'gridify-plus'),
                 'tab'       => Controls_Manager::TAB_STYLE,
                 'condition' => [
-                    'show_pagination' => 'yes',
+                    'pagination_type' => 'numbers',
                 ],
             ]
         );
@@ -817,6 +938,7 @@ class Post_Grid extends Widget_Base {
                 'label'    => esc_html__('Typography', 'gridify-plus'),
                 'selector' => '{{WRAPPER}} .gridify-plus-pagination li a,
                     {{WRAPPER}} .gridify-plus-pagination li span',
+                // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams.PostNotIn_exclude -- Elementor Group_Control API key, not WP_Query exclusion.
                 'exclude'  => ['line_height', 'letter_spacing'],
             ]
         );
@@ -859,74 +981,48 @@ class Post_Grid extends Widget_Base {
         $this->end_controls_tabs();
         $this->end_controls_section();
     }
-    public function render_custom_post_items() {
-        $settings = $this->get_settings_for_display();
-        $wp_query = gridifyplus_posts_get_query($settings);
-        if (!empty($wp_query)) :
-            while ($wp_query->have_posts()) :
-                $wp_query->the_post();
-                $image_url = wp_get_attachment_image_url(get_post_thumbnail_id(), 'large');
-                $category_list = get_the_term_list(get_the_ID(), 'category', '', ', ');
-                $categories = explode(',', $category_list);
-                $category = $categories[wp_rand(0, count($categories) - 1)];
-?>
-                <div class="post-item">
-                    <div class="post-item-box">
-                        <div class="post-image">
-                            <a href="<?php echo esc_url(get_the_permalink()); ?>">
-                                <img class="post-img" src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_html(get_the_title()); ?>">
-                            </a>
-                        </div>
-                        <div class="post-content">
-                            <a class="post-title" href="<?php echo esc_url(get_the_permalink()); ?>">
-                                <h3 class="title"><?php echo esc_html(get_the_title()); ?></h3>
-                            </a>
-                            <div class="post-seller-wrap">
-                                <div class="post-seller-image">
-                                    <?php echo wp_kses_post(get_avatar(get_the_author_meta('ID'), 48)); ?>
-                                </div>
-                                <div class="seller-info-wrap">
-                                    <span class="author-name">
-                                        <div class="author-depertment">
-                                            <?php
-                                            $aid = get_the_author_meta('ID');
-                                            echo esc_html(gridifyplus_get_user_role($aid));
-                                            ?>
-                                        </div>
-                                        <a class="name" href="<?php echo esc_url(get_author_posts_url(get_the_author_meta('ID'))); ?>">
-                                            <?php echo wp_kses_post(get_the_author()); ?>
-                                        </a>
-                                    </span>
 
-                                    <div class="post-category">
-                                        <?php echo wp_kses_post($category); ?>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-        <?php
-            endwhile;
-            wp_reset_postdata();
-        endif;
+    /**
+     * @param \WP_Query            $wp_query Loop query.
+     * @param array<string, mixed> $settings Widget settings.
+     */
+    protected function render_post_loop(\WP_Query $wp_query, array $settings) {
+        while ($wp_query->have_posts()) :
+            $wp_query->the_post();
+            gridifyplus_render_post_card($settings);
+        endwhile;
+        wp_reset_postdata();
     }
-
 
     protected function render() {
         $settings = $this->get_settings_for_display();
+        $pagination_type = gridifyplus_resolve_pagination_type($settings);
+        $wp_query = gridifyplus_posts_get_query($settings);
+
+        $snapshot = gridifyplus_sanitize_post_grid_settings_ajax($settings);
         ?>
-        <div class="gridify-plus">
+        <div class="gridify-plus"<?php
+        if ('load_more' === $pagination_type && $wp_query->max_num_pages > 1) {
+            gridifyplus_print_grid_ajax_attrs('post', 2, (int) $wp_query->max_num_pages, $snapshot);
+        }
+        ?>>
             <div class="post-grid">
-                <?php $this->render_custom_post_items(); ?>
+                <?php
+                if ($wp_query->have_posts()) {
+                    $this->render_post_loop($wp_query, $settings);
+                }
+                ?>
             </div>
-            <?php if ($this->get_settings_for_display('show_pagination') === 'yes') : ?>
-                <div class="gridify-plus-pagination">
-                    <?php gridifyplus_pagination($settings);
-                    ?>
+            <?php if ('numbers' === $pagination_type && $wp_query->max_num_pages > 1) : ?>
+                <?php gridifyplus_pagination($wp_query); ?>
+            <?php elseif ('load_more' === $pagination_type && $wp_query->max_num_pages > 1) : ?>
+                <div class="gridify-plus-load-more-wrap">
+                    <button type="button" class="gridify-plus-load-more-button">
+                        <?php echo esc_html(!empty($settings['load_more_button_text']) ? $settings['load_more_button_text'] : __('Load more', 'gridify-plus')); ?>
+                    </button>
                 </div>
             <?php endif; ?>
         </div>
-<?php
+        <?php
     }
 }

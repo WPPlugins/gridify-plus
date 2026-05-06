@@ -1,2 +1,8 @@
+= 1.1.0 =
+* AJAX load-more pagination option alongside numbered pagination or none (posts and products).
+* WooCommerce cards: optional ratings, sale badge, add to cart, gallery-on-hover, and display toggles.
+* Post cards: optional date, excerpt length, sticky-post handling, and display toggles.
+* Shared loop markup for PHP and AJAX responses with sanitized settings replay.
+
 ## 1.0.0
-- Initial Release
+- Initial release.

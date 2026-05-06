@@ -153,9 +153,40 @@
     margin-left: 0;
 }
 
-.gridify-plus-pagination .custom-post-active a {
+.gridify-plus-pagination .gridify-plus-active a {
     background: #2b2d42;
     color: #edf2f4;
+}
+
+.gridify-plus-load-more-wrap {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+}
+
+.gridify-plus-load-more-button {
+    cursor: pointer;
+    padding: 12px 28px;
+    border-radius: 30px;
+    border: none;
+    font-weight: 600;
+    font-size: 14px;
+    background: #2b2d42;
+    color: #edf2f4;
+    box-shadow: 0 3px 5px 0 rgba(163, 163, 163, 0.25);
+}
+
+.gridify-plus-post-meta {
+    font-size: 13px;
+    color: #8d99ae;
+    margin-bottom: 8px;
+}
+
+.gridify-plus-post-excerpt {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #555;
+    margin-bottom: 12px;
 }
 
 @media (min-width: 768px) {
