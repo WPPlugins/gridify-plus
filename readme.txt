@@ -1,17 +1,18 @@
 === Gridify Plus ===
 Contributors: wpxero
 Tags: elementor, woocommerce, product grid, post grid, ajax
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 Requires PHP: 7.4
 Requires at least: 6.5
-Tested up to: 7.0
+Tested up to: 7.1
 Requires Plugins: elementor
 WC requires at least: 8.0
-WC tested up to: 9.8
+WC tested up to: 10.8
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Elementor requires at least: 3.10.0
-Elementor tested up to: 4.0.7
+Elementor tested up to: 4.1.2
+Elementor Pro tested up to: 4.1.2
 
 Elementor Post Grid and Product Grid (for WooCommerce): responsive grids, query filters, AJAX load-more, product cards with add to cart, HPOS-ready.
 
@@ -101,6 +102,13 @@ Yes. **Product Grid** includes switches to hide free-priced items and out-of-sto
 
 == Changelog ==
 
+= 1.1.1 =
+* Compatibility: tested with WordPress 7.1.
+* Compatibility: tested with Elementor 4.1 and Elementor Pro 4.1 (widget registration uses the modern `elementor/widgets/register` API, with the legacy fallback kept for older installs).
+* Compatibility: tested with WooCommerce 10.8; HPOS (High-Performance Order Storage) compatibility re-declared.
+* Headers: added `Tested up to`, `Requires Plugins`, `Elementor tested up to`, `Elementor Pro tested up to`, and `WC requires at least` / `WC tested up to` to the main plugin file so WordPress, Elementor, and WooCommerce read the support matrix directly.
+* No functional or markup changes — safe drop-in update.
+
 = 1.1.0 =
 * AJAX load-more pagination option alongside numbered pagination or none (posts and products).
 * WooCommerce cards: optional ratings, sale badge, add to cart, gallery-on-hover, and display toggles.
@@ -109,3 +117,11 @@ Yes. **Product Grid** includes switches to hide free-priced items and out-of-sto
 
 = 1.0.0 =
 * Initial release.
+
+== Upgrade Notice ==
+
+= 1.1.1 =
+Compatibility release for WordPress 7.1, Elementor 4.1, and WooCommerce 10.8. No functional changes — safe drop-in update.
+
+= 1.1.0 =
+Adds AJAX load-more pagination and expanded WooCommerce/post card display controls.

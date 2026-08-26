@@ -1,3 +1,10 @@
+= 1.1.1 =
+* Compatibility: tested with WordPress 7.1.
+* Compatibility: tested with Elementor 4.1 and Elementor Pro 4.1.
+* Compatibility: tested with WooCommerce 10.8; HPOS compatibility re-declared.
+* Headers: added Tested up to / Requires Plugins / Elementor + WooCommerce compatibility headers to the main plugin file.
+* No functional or markup changes.
+
 = 1.1.0 =
 * AJAX load-more pagination option alongside numbered pagination or none (posts and products).
 * WooCommerce cards: optional ratings, sale badge, add to cart, gallery-on-hover, and display toggles.
