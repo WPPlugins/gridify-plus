@@ -4,7 +4,6 @@
 
 .gridify-plus .product-item {
     padding: 25px;
-    /* background: #20222c; */
     border-radius: 20px;
     position: relative;
     box-shadow: 0 2px 5px 0px rgba(163, 163, 163, 0.2);
@@ -49,7 +48,7 @@
 .gridify-plus .product-category {
     display: inline-block;
     position: absolute;
-    right: 0;
+    inset-inline-end: 0;
     bottom: 0;
 }
 
@@ -74,7 +73,7 @@
 
 .gridify-plus .product-price del {
     font-weight: 500;
-    padding-right: 6px;
+    padding-inline-end: 6px;
 }
 
 .gridify-plus .product-price ins, .gridify-plus .product-price>.woocommerce-Price-amount.amount {
@@ -98,7 +97,7 @@
 }
 
 .gridify-plus .author-name {
-    margin-left: 10px;
+    margin-inline-start: 10px;
 }
 
 .gridify-plus .author-name .name {
@@ -120,9 +119,7 @@
     font-size: 14px;
 }
 
-/*------------------------------------------
-    Ultimate Woo Kit Pagination Style
--------------------------------------------*/
+/* Pagination */
 
 .gridify-plus-pagination {
     display: flex;
@@ -139,19 +136,17 @@
     font-size: 12px;
     margin: 0 8px;
     transition: all 0.3s ease;
-    /* border: 1px solid #2b2d42; */
     padding: 10px 15px;
     border-radius: 30px;
-        box-shadow: 0 3px 5px 0px rgba(163, 163, 163, 0.2);
+    box-shadow: 0 3px 5px 0px rgba(163, 163, 163, 0.2);
 }
 
 .gridify-plus-pagination li a:hover {
-    /* background: #2b2d42; */
     color: #2b2d42;
 }
 
 .gridify-plus-pagination li:nth-child(1) a {
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 .gridify-plus-pagination .gridify-plus-active a {
@@ -178,6 +173,10 @@
     transition: opacity 0.2s ease, transform 0.15s ease;
 }
 
+.gridify-plus-load-more-button:hover {
+    opacity: 0.88;
+}
+
 .gridify-plus-load-more-button:disabled {
     opacity: 0.65;
     cursor: not-allowed;
@@ -186,7 +185,7 @@
 .gridify-plus-onsale {
     position: absolute;
     top: 12px;
-    left: 12px;
+    inset-inline-start: 12px;
     z-index: 2;
     background: #ff9800;
     color: #fff;

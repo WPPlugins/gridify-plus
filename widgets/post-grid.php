@@ -30,17 +30,14 @@ class Post_Grid extends Widget_Base {
     public function get_keywords() {
         return ['post', 'grid', 'blog', 'custom', 'gridify'];
     }
-    // public function get_script_depends() {
-    //     return ['gridify-plus'];
-    // }
     public function get_style_depends() {
-        return ['gridify-plus-post-grid'];
+        return ['gridify-plus-base', 'gridify-plus-slider', 'gridify-plus-hover', 'gridify-plus-filter', 'gridify-plus-post-grid'];
     }
 
     public function get_script_depends() {
         // Never call get_settings_for_display() here — Elementor resolves dependencies
         // before the widget is initialized and it fatals the editor (HTTP 500).
-        return array( 'gridify-plus-load-more' );
+        return array( 'gridify-plus-load-more', 'gridify-plus-slider', 'gridify-plus-filter' );
     }
     protected function register_controls() {
         /**
@@ -51,6 +48,20 @@ class Post_Grid extends Widget_Base {
             [
                 'label' => __('Layout', 'gridify-plus'),
                 'tab'   => Controls_Manager::TAB_CONTENT,
+            ]
+        );
+        $this->add_control(
+            'gp_layout',
+            [
+                'label'       => esc_html__('Layout', 'gridify-plus'),
+                'type'        => Controls_Manager::SELECT,
+                'default'     => 'grid',
+                'options'     => [
+                    'grid'    => esc_html__('Grid', 'gridify-plus'),
+                    'masonry' => esc_html__('Masonry', 'gridify-plus'),
+                    'slider'  => esc_html__('Slider', 'gridify-plus'),
+                ],
+                'description' => esc_html__('Grid keeps rows level. Masonry packs cards of different heights tightly, like a pinboard. Slider shows one row that visitors swipe through.', 'gridify-plus'),
             ]
         );
         $this->add_responsive_control(
@@ -68,7 +79,7 @@ class Post_Grid extends Widget_Base {
                     '4' => '4',
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .gridify-plus .post-grid' => 'grid-template-columns: repeat({{VALUE}}, 1fr);',
+                    '{{WRAPPER}} .gridify-plus .post-grid' => 'grid-template-columns: repeat({{VALUE}}, 1fr); --gp-columns: {{VALUE}};',
                 ],
             ]
         );
@@ -81,12 +92,17 @@ class Post_Grid extends Widget_Base {
                     'size' => 30,
                 ],
                 'selectors' => [
-                    '{{WRAPPER}} .gridify-plus .post-grid' => 'grid-gap: {{SIZE}}px;',
+                    '{{WRAPPER}} .gridify-plus .post-grid' => 'grid-gap: {{SIZE}}px; --gp-gap: {{SIZE}}px;',
                 ],
             ]
         );
 
         $this->end_controls_section();
+
+        gridifyplus_register_slider_controls($this);
+        gridifyplus_register_hover_controls($this);
+        gridifyplus_register_filter_controls($this, esc_html__('Adds a row of choices above the grid, one for each post category shown.', 'gridify-plus'));
+
         $this->start_controls_section(
             'section_content_query',
             [
@@ -291,6 +307,7 @@ class Post_Grid extends Widget_Base {
                 'options' => [
                     'numbers'   => esc_html__('Page Numbers', 'gridify-plus'),
                     'load_more' => esc_html__('Load More (AJAX)', 'gridify-plus'),
+                    'scroll'    => esc_html__('Load as you scroll', 'gridify-plus'),
                     'none'      => esc_html__('None', 'gridify-plus'),
                 ],
             ]
@@ -302,8 +319,9 @@ class Post_Grid extends Widget_Base {
                 'label'     => esc_html__('Load More Button Text', 'gridify-plus'),
                 'type'      => Controls_Manager::TEXT,
                 'default'   => esc_html__('Load more', 'gridify-plus'),
+                'description' => esc_html__('With "Load as you scroll" the button stays as a fallback for keyboard users.', 'gridify-plus'),
                 'condition' => [
-                    'pagination_type' => 'load_more',
+                    'pagination_type' => ['load_more', 'scroll'],
                 ],
             ]
         );
@@ -926,7 +944,7 @@ class Post_Grid extends Widget_Base {
                 'label'         => esc_html__('Space Between', 'gridify-plus'),
                 'type'          => Controls_Manager::SLIDER,
                 'selectors' => [
-                    '{{WRAPPER}} .gridify-plus-pagination li' => 'margin-right: {{SIZE}}{{UNIT}};',
+                    '{{WRAPPER}} .gridify-plus-pagination li' => 'margin-inline-end: {{SIZE}}{{UNIT}};',
                 ],
             ]
         );
@@ -997,16 +1015,24 @@ class Post_Grid extends Widget_Base {
     protected function render() {
         $settings = $this->get_settings_for_display();
         $pagination_type = gridifyplus_resolve_pagination_type($settings);
+        // A slider never scrolls its button away, so scroll loading would fetch every page at once.
+        if ('scroll' === $pagination_type && 'slider' === ($settings['gp_layout'] ?? 'grid')) {
+            $pagination_type = 'load_more';
+        }
         $wp_query = gridifyplus_posts_get_query($settings);
 
         $snapshot = gridifyplus_sanitize_post_grid_settings_ajax($settings);
         ?>
         <div class="gridify-plus"<?php
-        if ('load_more' === $pagination_type && $wp_query->max_num_pages > 1) {
+        if (in_array($pagination_type, ['load_more', 'scroll'], true) && $wp_query->max_num_pages > 1) {
             gridifyplus_print_grid_ajax_attrs('post', 2, (int) $wp_query->max_num_pages, $snapshot);
+            if ('scroll' === $pagination_type) {
+                echo ' data-gridify-auto="1"';
+            }
         }
         ?>>
-            <div class="post-grid">
+            <?php gridifyplus_render_filter_bar($settings, gridifyplus_collect_filter_terms($wp_query->posts, 'category'), count($wp_query->posts)); ?>
+            <div<?php gridifyplus_print_card_grid_attrs('post-grid', $settings); ?>>
                 <?php
                 if ($wp_query->have_posts()) {
                     $this->render_post_loop($wp_query, $settings);
@@ -1015,7 +1041,7 @@ class Post_Grid extends Widget_Base {
             </div>
             <?php if ('numbers' === $pagination_type && $wp_query->max_num_pages > 1) : ?>
                 <?php gridifyplus_pagination($wp_query); ?>
-            <?php elseif ('load_more' === $pagination_type && $wp_query->max_num_pages > 1) : ?>
+            <?php elseif (in_array($pagination_type, ['load_more', 'scroll'], true) && $wp_query->max_num_pages > 1) : ?>
                 <div class="gridify-plus-load-more-wrap">
                     <button type="button" class="gridify-plus-load-more-button">
                         <?php echo esc_html(!empty($settings['load_more_button_text']) ? $settings['load_more_button_text'] : __('Load more', 'gridify-plus')); ?>

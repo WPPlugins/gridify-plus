@@ -1,0 +1,85 @@
+/* Hover effects for gallery images and grid cards.
+   Only applied where a pointer can hover, so touch screens never get stuck
+   in a half-applied state. Effects that move are skipped for visitors who
+   asked for reduced motion. */
+
+@media (hover: hover) {
+    [class*="gridify-plus-hover--"] :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        transition: transform 0.4s ease, filter 0.4s ease, opacity 0.35s ease;
+    }
+
+    [class*="gridify-plus-hover--"] > :is(.gridify-plus-gallery__item, .post-item, .product-item) {
+        transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.3s ease;
+    }
+
+    /* Dim */
+    .gridify-plus-hover--dim > :is(:hover, :focus-within) :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        filter: brightness(0.7);
+    }
+
+    /* Colour reveal: grey until pointed at. */
+    .gridify-plus-hover--color :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        filter: grayscale(1);
+    }
+
+    .gridify-plus-hover--color > :is(:hover, :focus-within) :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        filter: none;
+    }
+
+    /* Blur: soft until pointed at. */
+    .gridify-plus-hover--blur :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        filter: blur(3px);
+    }
+
+    .gridify-plus-hover--blur > :is(:hover, :focus-within) :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        filter: none;
+    }
+
+    /* Fade other items. Browsers without :has() simply skip it. */
+    .gridify-plus-hover-fade:has(> :hover) > :not(:hover) {
+        opacity: 0.5;
+    }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    /* Zoom */
+    .gridify-plus-hover--zoom > :is(:hover, :focus-within) :is(.gridify-plus-gallery__img, .post-image img, .product-image img) {
+        transform: scale(1.07);
+    }
+
+    /* Lift */
+    .gridify-plus-hover--lift > :is(.gridify-plus-gallery__item, .post-item, .product-item):is(:hover, :focus-within) {
+        z-index: 1;
+        transform: translateY(-6px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Tilt */
+    .gridify-plus-hover--tilt > :is(.gridify-plus-gallery__item, .post-item, .product-item):is(:hover, :focus-within) {
+        z-index: 1;
+        transform: perspective(700px) rotateX(3deg) rotateY(-4deg) scale(1.02);
+    }
+
+    /* Shine: a band of light sweeps across the image. */
+    .gridify-plus-hover--shine :is(.gridify-plus-gallery__media, .post-image, .product-image) {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .gridify-plus-hover--shine :is(.gridify-plus-gallery__media, .post-image, .product-image)::after {
+        content: "";
+        position: absolute;
+        inset-block: 0;
+        /* A physical side on purpose: the sweep is decoration, not layout. */
+        left: -75%;
+        width: 50%;
+        background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+        transform: skewX(-20deg);
+        pointer-events: none;
+    }
+
+    .gridify-plus-hover--shine > :is(:hover, :focus-within) :is(.gridify-plus-gallery__media, .post-image, .product-image)::after {
+        left: 125%;
+        transition: left 0.7s ease;
+    }
+}

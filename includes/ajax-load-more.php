@@ -1,6 +1,6 @@
 <?php
 /**
- * AJAX handlers for Load More parity with premium Elementor Woo grids.
+ * AJAX handler for "Load more" on the Post Grid and Product Grid.
  *
  * @package GridifyPlus
  */

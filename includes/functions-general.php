@@ -80,7 +80,7 @@ if ( ! function_exists( 'gridifyplus_resolve_pagination_type' ) ) {
 	 * Map legacy switch + modern pagination modes.
 	 *
 	 * @param array<string, mixed> $settings Widget settings.
-	 * @return string numbers|load_more|none
+	 * @return string numbers|load_more|scroll|none
 	 */
 	function gridifyplus_resolve_pagination_type( array $settings ) {
 		$raw = isset( $settings['pagination_type'] ) ? $settings['pagination_type'] : '';
@@ -103,7 +103,7 @@ if ( ! function_exists( 'gridifyplus_resolve_pagination_type' ) ) {
 			$mode = 'numbers';
 		}
 
-		if ( in_array( $mode, array( 'numbers', 'load_more', 'none' ), true ) ) {
+		if ( in_array( $mode, array( 'numbers', 'load_more', 'scroll', 'none' ), true ) ) {
 			return $mode;
 		}
 

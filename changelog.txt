@@ -1,3 +1,21 @@
+= 1.2.0 =
+* New: Image Gallery widget for Elementor, with Grid, Masonry, Justified rows and Slider layouts and six one-click styles.
+* New: Saved galleries that work without Elementor. Build them on the new Gridify Plus admin screen with a live preview, then place them with the `[gridify_gallery]` shortcode, the Gridify Plus Gallery block, or the Saved Gallery widget.
+* New: Albums. Show several galleries as covers with `[gridify_album]`; choosing a cover opens that gallery in place.
+* New: Lightbox with keyboard and swipe navigation, captions, thumbnails, slideshow, a link to each image, and optional share buttons.
+* New: Filter bar. Group images with Gallery tags in the Media Library; posts and products are grouped by category.
+* New: Hover effects, captions, "Load more" and "Load as you scroll" for galleries.
+* New: Video items. Add a YouTube, Vimeo or video-file link to an image to play it in the lightbox.
+* New: Password protection and text watermark for saved galleries.
+* Post Grid and Product Grid: new Masonry and Slider layouts, hover effects, a category filter bar, and "Load as you scroll".
+* Elementor is now optional. Without it, saved galleries, the shortcodes and the block still work.
+* Accessibility: visible keyboard focus, reduced-motion support, and right-to-left layouts throughout.
+* Fix: Post Grid "Order by: ID" now keeps its order on "Load more" pages instead of falling back to date order.
+* Compatibility: tested with Elementor 4.3.
+* Fix: a failed "Load more" request now says so on the button and can be tried again.
+* Fix: the category shown on a post or product card no longer changes from one page load to the next.
+* Existing Post Grid and Product Grid widgets keep their current look and settings.
+
 = 1.1.1 =
 * Compatibility: tested with WordPress 7.1.
 * Compatibility: tested with Elementor 4.1 and Elementor Pro 4.1.
@@ -11,5 +29,5 @@
 * Post cards: optional date, excerpt length, sticky-post handling, and display toggles.
 * Shared loop markup for PHP and AJAX responses with sanitized settings replay.
 
-## 1.0.0
-- Initial release.
+= 1.0.0 =
+* Initial release.

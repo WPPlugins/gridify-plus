@@ -1,0 +1,479 @@
+/* Gridify Plus admin screen: page layout around the antd components. */
+
+/* On the body, so dialogs and menus (drawn outside the app) get them too. */
+.toplevel_page_gridify-plus {
+    --gp-accent: var(--wp-admin-theme-color, #2271b1);
+    --gp-border: #dcdcde;
+    --gp-muted: #646970;
+    --gp-surface: #fff;
+    --gp-radius: 10px;
+    /* The WordPress toolbar the sticky bars sit under. */
+    --gp-top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+.gridifyplus-wrap {
+    max-width: 1680px;
+}
+
+#gridify-plus-admin {
+    margin-block-start: 12px;
+    color: #1d2327;
+}
+
+/* WordPress styles every form field in the dashboard; inside antd components
+   those borders, shadows and heights would be drawn twice. */
+.toplevel_page_gridify-plus :is(.ant-input-affix-wrapper, .ant-input-number, .ant-select, .ant-input-password) input,
+.toplevel_page_gridify-plus :is(.ant-input-affix-wrapper, .ant-input-number, .ant-select, .ant-input-password) input:focus {
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    outline: 0;
+    line-height: inherit;
+}
+
+.toplevel_page_gridify-plus .ant-input-number input {
+    padding-inline: 11px;
+}
+
+.toplevel_page_gridify-plus input.ant-input:not(.ant-input-borderless) {
+    min-height: 0;
+    padding: 4px 11px;
+    border-color: #d9d9d9;
+    line-height: 1.5714;
+}
+
+.toplevel_page_gridify-plus input.ant-input:focus {
+    border-color: var(--gp-accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--gp-accent) 14%, transparent);
+}
+
+.toplevel_page_gridify-plus input.ant-input-borderless,
+.toplevel_page_gridify-plus input.ant-input-borderless:focus {
+    border-color: transparent;
+    background: transparent;
+    box-shadow: none;
+}
+
+.toplevel_page_gridify-plus .ant-btn:focus {
+    box-shadow: none;
+}
+
+/* Shared pieces */
+
+.gridifyplus-card {
+    border: 1px solid var(--gp-border);
+    border-radius: var(--gp-radius);
+    background: var(--gp-surface);
+}
+
+/* Header of the list screens */
+
+.gridifyplus-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-block-end: 16px;
+}
+
+.gridifyplus-header__logo {
+    width: 32px;
+    height: 32px;
+    color: var(--gp-accent);
+}
+
+.gridifyplus-header__name {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.gridifyplus-header__space,
+.gridifyplus-toolbar__space {
+    flex: 1 1 auto;
+}
+
+/* List */
+
+.gridifyplus-list {
+    overflow: hidden;
+}
+
+.gridifyplus-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-block-end: 1px solid var(--gp-border);
+}
+
+.gridifyplus-toolbar__search {
+    width: 260px;
+    max-width: 100%;
+}
+
+.gridifyplus-list .ant-table-thead > tr > th {
+    background: #f6f7f7;
+    color: var(--gp-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gridifyplus-list .ant-table-pagination {
+    padding-inline: 16px;
+}
+
+.gridifyplus-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+}
+
+.gridifyplus-item__cover {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #f0f0f1;
+    color: #a7aaad;
+    font-size: 22px;
+}
+
+.gridifyplus-item__cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gridifyplus-item__text {
+    min-width: 0;
+}
+
+.gridifyplus-item__name {
+    margin-inline-end: 8px;
+    color: #1d2327;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.gridifyplus-item__name:hover,
+.gridifyplus-item__name:focus {
+    color: var(--gp-accent);
+}
+
+.gridifyplus-item__meta {
+    margin-block-start: 2px;
+    color: var(--gp-muted);
+    font-size: 13px;
+}
+
+.gridifyplus-item__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+}
+
+/* Nothing created yet */
+
+.gridifyplus-blank {
+    max-width: 460px;
+    margin-inline: auto;
+    padding: 72px 24px 80px;
+    text-align: center;
+}
+
+.gridifyplus-blank__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-block-end: 20px;
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--gp-accent) 10%, #fff);
+    color: var(--gp-accent);
+    font-size: 32px;
+}
+
+.gridifyplus-blank h4.ant-typography {
+    margin-block: 0 8px;
+}
+
+/* Editor */
+
+.gridifyplus-editor__loading {
+    padding: 24px;
+}
+
+.gridifyplus-editor__bar {
+    position: sticky;
+    inset-block-start: var(--gp-top);
+    z-index: 20;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-block-end: 16px;
+    padding: 10px 12px;
+    border: 1px solid var(--gp-border);
+    border-radius: var(--gp-radius);
+    background: var(--gp-surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.gridifyplus-editor__title.ant-input {
+    flex: 1 1 200px;
+    min-width: 160px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.gridifyplus-editor__title.ant-input:hover,
+.gridifyplus-editor__title.ant-input:focus {
+    background: #f6f7f7;
+}
+
+.gridifyplus-editor__body {
+    display: grid;
+    grid-template-columns: 380px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.gridifyplus-editor__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.gridifyplus-panel {
+    padding: 16px;
+}
+
+.gridifyplus-panel__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.gridifyplus-panel__count {
+    padding: 0 8px;
+    border-radius: 999px;
+    background: #f0f0f1;
+    color: var(--gp-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 20px;
+}
+
+/* The first few images of the gallery */
+
+.gridifyplus-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-block-end: 12px;
+}
+
+.gridifyplus-strip__item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #f0f0f1;
+    color: #a7aaad;
+    font-size: 18px;
+}
+
+.gridifyplus-strip__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gridifyplus-strip__more {
+    color: var(--gp-muted);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* One-click styles: the tiles come from editor.css; here they get the app's look. */
+
+.gridifyplus-panel .gridifyplus-preset {
+    padding: 10px 4px 8px;
+    border-color: var(--gp-border);
+    border-radius: 8px;
+    font-size: 12px;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.gridifyplus-panel .gridifyplus-preset:hover,
+.gridifyplus-panel .gridifyplus-preset:focus-visible {
+    border-color: var(--gp-accent);
+    color: var(--gp-accent);
+}
+
+.gridifyplus-panel .gridifyplus-preset:focus-visible {
+    outline: 2px solid var(--gp-accent);
+    outline-offset: 1px;
+}
+
+.gridifyplus-panel .gridifyplus-preset.is-active {
+    border-color: var(--gp-accent);
+    background: color-mix(in srgb, var(--gp-accent) 8%, #fff);
+    color: var(--gp-accent);
+}
+
+.gridifyplus-panel .gridifyplus-preset.is-active svg {
+    opacity: 1;
+}
+
+/* Settings sections */
+
+.gridifyplus-sections.ant-collapse {
+    border-color: var(--gp-border);
+    border-radius: var(--gp-radius);
+    background: var(--gp-surface);
+}
+
+.gridifyplus-sections .ant-collapse-item {
+    border-color: var(--gp-border);
+}
+
+.gridifyplus-sections .ant-collapse-header {
+    font-weight: 600;
+}
+
+.gridifyplus-sections .ant-collapse-content {
+    border-color: var(--gp-border);
+}
+
+.gridifyplus-section__advanced {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-block: 4px 12px;
+    padding-block-start: 12px;
+    border-block-start: 1px dashed var(--gp-border);
+    color: var(--gp-muted);
+}
+
+.gridifyplus-section__reset.ant-btn {
+    padding-inline: 0;
+    color: var(--gp-muted);
+}
+
+/* Preview */
+
+.gridifyplus-editor__preview {
+    position: sticky;
+    /* Below the editor bar. */
+    inset-block-start: calc(var(--gp-top) + 72px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.gridifyplus-preview__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px 10px 16px;
+    border-block-end: 1px solid var(--gp-border);
+}
+
+.gridifyplus-preview__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gp-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.gridifyplus-preview__stage {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    /* A quiet backdrop, so a narrow tablet or phone preview reads as a device. */
+    background: #f0f0f1;
+}
+
+.gridifyplus-editor__frame {
+    max-width: 100%;
+    height: calc(100vh - var(--gp-top) - 200px);
+    min-height: 360px;
+    border: 1px solid var(--gp-border);
+    border-radius: 8px;
+    background: #fff;
+    transition: width 0.25s ease;
+}
+
+/* The image picker's own "Gallery Settings" (columns, link to) do not apply here. */
+.toplevel_page_gridify-plus .media-frame .gallery-settings {
+    display: none;
+}
+
+@media (max-width: 1100px) {
+    .gridifyplus-editor__body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gridifyplus-editor__preview {
+        position: static;
+        /* The preview is the point of the editor; keep it above the long list of settings. */
+        order: -1;
+    }
+
+    .gridifyplus-editor__frame {
+        height: 60vh;
+    }
+}
+
+@media (max-width: 782px) {
+    .gridifyplus-editor__shortcode {
+        display: none;
+    }
+
+    .gridifyplus-item__actions .ant-btn > span:not(.ant-btn-icon) {
+        display: none;
+    }
+}
+
+/* The WordPress toolbar scrolls away with the page at this width. */
+@media (max-width: 600px) {
+    .toplevel_page_gridify-plus {
+        --gp-top: 0px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gridifyplus-editor__frame,
+    .gridifyplus-panel .gridifyplus-preset {
+        transition: none;
+    }
+}

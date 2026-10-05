@@ -43,14 +43,15 @@ if ( ! function_exists( 'gridifyplus_render_wc_product_card' ) ) {
 		if ( $show_category ) {
 			$terms = get_the_terms( get_the_ID(), 'product_cat' );
 			if ( $terms && ! is_wp_error( $terms ) ) {
-				$term             = $terms[ array_rand( $terms ) ];
+				// The first one, so the card looks the same on every page load.
+				$term            = reset( $terms );
 				$category_markup = '<a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
 			}
 		}
 
 		$stack_class = ( $show_image && $second_id ) ? ' gridify-plus-product-image-stack' : '';
 		?>
-		<div class="product-item">
+		<div class="product-item"<?php gridifyplus_print_filter_tags_attr( get_the_ID(), 'product_cat', $settings ); ?>>
 			<div class="product-item-box">
 				<?php if ( $show_image ) : ?>
 				<div class="product-image<?php echo esc_attr( $stack_class ); ?>">
@@ -195,12 +196,13 @@ if ( ! function_exists( 'gridifyplus_render_post_card' ) ) {
 		if ( $show_category ) {
 			$terms = get_the_terms( get_the_ID(), 'category' );
 			if ( $terms && ! is_wp_error( $terms ) ) {
-				$term             = $terms[ array_rand( $terms ) ];
+				// The first one, so the card looks the same on every page load.
+				$term            = reset( $terms );
 				$category_markup = '<a href="' . esc_url( get_term_link( $term ) ) . '">' . esc_html( $term->name ) . '</a>';
 			}
 		}
 		?>
-		<div class="post-item">
+		<div class="post-item"<?php gridifyplus_print_filter_tags_attr( get_the_ID(), 'category', $settings ); ?>>
 			<div class="post-item-box">
 				<?php if ( $show_image ) : ?>
 				<div class="post-image">

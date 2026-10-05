@@ -1,0 +1,91 @@
+/* Album: a grid of gallery covers, and the opened gallery's heading. */
+
+.gridify-plus-album {
+    display: grid;
+    grid-template-columns: repeat(var(--gp-columns, 3), minmax(0, 1fr));
+    gap: var(--gp-gap, 20px);
+}
+
+.gridify-plus-album-block[aria-busy="true"] .gridify-plus-album {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.gridify-plus-album__card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    color: inherit;
+    text-decoration: none;
+}
+
+.gridify-plus-album__cover {
+    display: block;
+    /* --gp-ratio comes from the shape class on the album. */
+    aspect-ratio: var(--gp-ratio, 4 / 3);
+    margin-block-end: 6px;
+    overflow: hidden;
+    border-radius: var(--gp-radius, 8px);
+    background: rgba(125, 125, 125, 0.18);
+}
+
+.gridify-plus-album__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gridify-plus-album__name {
+    font-weight: 600;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+.gridify-plus-album__count {
+    font-size: 0.875em;
+    opacity: 0.7;
+}
+
+.gridify-plus-album__back {
+    display: inline-block;
+    margin-block-end: 8px;
+}
+
+/* A back arrow that points the right way in both text directions. */
+.gridify-plus-album__back::before {
+    content: "\2190\00a0";
+}
+
+[dir="rtl"] .gridify-plus-album__back::before {
+    content: "\2192\00a0";
+}
+
+.gridify-plus-album__heading {
+    margin-block: 0 16px;
+}
+
+.gridify-plus-album__heading:focus {
+    outline: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gridify-plus-album__card:hover .gridify-plus-album__img,
+    .gridify-plus-album__card:focus-visible .gridify-plus-album__img {
+        transform: scale(1.05);
+    }
+}
+
+/* Cover of a password-protected gallery: a padlock, not one of its images. */
+
+.gridify-plus-album__locked {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 50% 46%, transparent 0 9px, currentColor 9px 12px, transparent 12px) center / 100% 100% no-repeat,
+        linear-gradient(currentColor, currentColor) 50% 58% / 34px 26px no-repeat;
+    opacity: 0.35;
+}

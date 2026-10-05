@@ -48,8 +48,7 @@
 .gridify-plus .post-category {
     display: inline-block;
     position: absolute;
-    right: 0;
-    /* bottom: 0; */
+    inset-inline-end: 0;
 }
 
 .gridify-plus .post-category a {
@@ -73,7 +72,7 @@
 
 .gridify-plus .post-price del {
     font-weight: 500;
-    padding-right: 6px;
+    padding-inline-end: 6px;
 }
 
 .gridify-plus .post-price ins, .gridify-plus .post-price>.woocommerce-Price-amount.amount {
@@ -83,7 +82,6 @@
 
 .gridify-plus .post-seller-wrap {
     display: flex;
-    /* margin-bottom: 15px; */
     align-items: center;
 }
 
@@ -97,7 +95,7 @@
 }
 
 .gridify-plus .author-name {
-    margin-left: 10px;
+    margin-inline-start: 10px;
 }
 
 .gridify-plus .author-name .name {
@@ -119,9 +117,7 @@
     font-size: 14px;
 }
 
-/*------------------------------------------
-    Ultimate Woo Kit Pagination Style
--------------------------------------------*/
+/* Pagination */
 
 .gridify-plus-pagination {
     display: flex;
@@ -138,19 +134,17 @@
     font-size: 12px;
     margin: 0 8px;
     transition: all 0.3s ease;
-    /* border: 1px solid #2b2d42; */
     padding: 10px 15px;
     border-radius: 30px;
-        box-shadow: 0 3px 5px 0px rgba(163, 163, 163, 0.2);
+    box-shadow: 0 3px 5px 0px rgba(163, 163, 163, 0.2);
 }
 
 .gridify-plus-pagination li a:hover {
-    /* background: #2b2d42; */
     color: #2b2d42;
 }
 
 .gridify-plus-pagination li:nth-child(1) a {
-    margin-left: 0;
+    margin-inline-start: 0;
 }
 
 .gridify-plus-pagination .gridify-plus-active a {
@@ -174,6 +168,16 @@
     background: #2b2d42;
     color: #edf2f4;
     box-shadow: 0 3px 5px 0 rgba(163, 163, 163, 0.25);
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.gridify-plus-load-more-button:hover {
+    opacity: 0.88;
+}
+
+.gridify-plus-load-more-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
 }
 
 .gridify-plus-post-meta {

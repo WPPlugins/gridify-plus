@@ -1,0 +1,82 @@
+/* Filter bar. Colors and spacing come from variables set in the Style tab. */
+
+.gridify-plus-filter {
+    display: flex;
+    justify-content: center;
+    margin-block-end: 20px;
+}
+
+.gridify-plus-filter[hidden] {
+    display: none;
+}
+
+.gridify-plus-filter__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: inherit;
+    gap: var(--gp-filter-gap, 8px);
+}
+
+.gridify-plus-filter__button {
+    padding: 8px 16px;
+    border: 1px solid currentColor;
+    border-radius: var(--gp-filter-radius, 999px);
+    background: transparent;
+    color: var(--gp-filter-color, inherit);
+    font: inherit;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.gridify-plus-filter__button[aria-pressed="false"]:hover {
+    background: rgba(125, 125, 125, 0.16);
+}
+
+.gridify-plus-filter__button[aria-pressed="true"] {
+    border-color: var(--gp-filter-active-bg, #2b2d42);
+    background: var(--gp-filter-active-bg, #2b2d42);
+    color: var(--gp-filter-active-color, #fff);
+}
+
+.gridify-plus-filter__button:focus-visible,
+.gridify-plus-filter__select:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.gridify-plus-filter__count {
+    opacity: 0.7;
+    font-size: 0.85em;
+}
+
+.gridify-plus-filter__select {
+    max-width: 100%;
+    padding: 8px 12px;
+    border: 1px solid currentColor;
+    border-radius: var(--gp-filter-radius, 6px);
+    background: transparent;
+    color: var(--gp-filter-color, inherit);
+    font: inherit;
+    cursor: pointer;
+}
+
+/* Read out by screen readers, not shown. */
+.gridify-plus-filter__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+[data-gp-filterable] > [data-gp-tags][hidden] {
+    display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gridify-plus-filter__button {
+        transition: none;
+    }
+}

@@ -1,0 +1,134 @@
+/* Slider layout: a native scroll-snap track. Arrows and dots are added by slider.js. */
+
+.gridify-plus-slider {
+    position: relative;
+    /* Contains the track's bottom margin, which holds the dots. */
+    display: flow-root;
+}
+
+div.gridify-plus-slider__track.gridify-plus-slider__track {
+    display: flex;
+    columns: auto;
+    gap: var(--gp-gap, 12px);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.gridify-plus-slider__track::-webkit-scrollbar {
+    display: none;
+}
+
+div.gridify-plus-slider__track.gridify-plus-slider__track > * {
+    flex: 0 0 calc((100% - (var(--gp-columns, 3) - 1) * var(--gp-gap, 12px)) / var(--gp-columns, 3));
+    min-width: 0;
+    margin: 0;
+    scroll-snap-align: start;
+}
+
+div.gridify-plus-slider__track.gridify-plus-slider__track--dots {
+    margin-block-end: 36px;
+}
+
+.gridify-plus-slider__arrow {
+    position: absolute;
+    inset-block-start: calc(50% - 20px);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--gp-nav-size, 40px);
+    height: var(--gp-nav-size, 40px);
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gp-nav-bg, rgba(0, 0, 0, 0.5));
+    color: var(--gp-nav-color, #fff);
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.gridify-plus-slider__arrow:not(:disabled):hover {
+    transform: scale(1.08);
+}
+
+.gridify-plus-slider__arrow:not(:disabled):active {
+    transform: scale(0.96);
+}
+
+.gridify-plus-slider--dots .gridify-plus-slider__arrow {
+    inset-block-start: calc(50% - 38px);
+}
+
+.gridify-plus-slider__arrow--prev { inset-inline-start: 8px; }
+.gridify-plus-slider__arrow--next { inset-inline-end: 8px; }
+
+.gridify-plus-slider__arrow svg {
+    width: 45%;
+    height: 45%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gridify-plus-slider.is-rtl .gridify-plus-slider__arrow svg {
+    transform: scaleX(-1);
+}
+
+.gridify-plus-slider__arrow:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.gridify-plus-slider__nav {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    height: 28px;
+}
+
+.gridify-plus-slider__dot,
+.gridify-plus-slider__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--gp-dot-color, currentColor);
+    cursor: pointer;
+}
+
+.gridify-plus-slider__dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.35;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.gridify-plus-slider__dot:hover::before {
+    opacity: 0.7;
+}
+
+.gridify-plus-slider__dot[aria-current="true"]::before {
+    opacity: 1;
+    transform: scale(1.25);
+}
+
+.gridify-plus-slider__toggle svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+}

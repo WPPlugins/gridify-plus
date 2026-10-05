@@ -1,0 +1,354 @@
+/* Gridify Plus lightbox. Colors come from variables so the Style tab and the
+   light/dark scheme can change them. */
+
+html.gridify-plus-lightbox-open {
+    overflow: hidden;
+}
+
+.gridify-plus-gallery__link {
+    display: block;
+    height: 100%;
+    color: inherit;
+}
+
+a[data-gp-lightbox] {
+    cursor: zoom-in;
+}
+
+.gridify-plus-lightbox {
+    --gp-lb-bg: rgba(12, 12, 14, 0.94);
+    --gp-lb-color: #fff;
+    --gp-lb-control: rgba(255, 255, 255, 0.14);
+    --gp-lb-control-hover: rgba(255, 255, 255, 0.26);
+    --gp-lb-accent: #fff;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--gp-lb-bg);
+    color: var(--gp-lb-color);
+    overflow: hidden;
+    /* Softens the page showing through the slightly see-through background. */
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+}
+
+.gridify-plus-lightbox[data-gp-theme="light"] {
+    --gp-lb-bg: rgba(250, 250, 250, 0.96);
+    --gp-lb-color: #1c1c1e;
+    --gp-lb-control: rgba(0, 0, 0, 0.08);
+    --gp-lb-control-hover: rgba(0, 0, 0, 0.16);
+    --gp-lb-accent: #1c1c1e;
+}
+
+.gridify-plus-lightbox[open] {
+    display: flex;
+    flex-direction: column;
+    animation: gridify-plus-lightbox-in 0.2s ease;
+}
+
+.gridify-plus-lightbox::backdrop {
+    background: transparent;
+}
+
+@keyframes gridify-plus-lightbox-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.gridify-plus-lightbox__toolbar {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+}
+
+.gridify-plus-lightbox__counter {
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.gridify-plus-lightbox__status {
+    flex: 1 1 auto;
+    overflow: hidden;
+    font-size: 13px;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.gridify-plus-lightbox__button {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--gp-lb-control);
+    color: var(--gp-lb-accent);
+    cursor: pointer;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.gridify-plus-lightbox__button:hover {
+    background: var(--gp-lb-control-hover);
+}
+
+.gridify-plus-lightbox__button:active {
+    transform: scale(0.94);
+}
+
+.gridify-plus-lightbox__button[hidden],
+.gridify-plus-lightbox [hidden] {
+    display: none;
+}
+
+.gridify-plus-lightbox__button svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.gridify-plus-lightbox__button:focus-visible,
+.gridify-plus-lightbox__thumb:focus-visible {
+    outline: 2px solid var(--gp-lb-accent);
+    outline-offset: 2px;
+}
+
+.gridify-plus-lightbox__stage {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    padding: 0 12px;
+    touch-action: pan-y;
+}
+
+.gridify-plus-lightbox__prev,
+.gridify-plus-lightbox__next {
+    position: absolute;
+    inset-block-start: calc(50% - 22px);
+    z-index: 1;
+}
+
+.gridify-plus-lightbox__prev { inset-inline-start: 12px; }
+.gridify-plus-lightbox__next { inset-inline-end: 12px; }
+
+.gridify-plus-lightbox.is-rtl .gridify-plus-lightbox__prev svg,
+.gridify-plus-lightbox.is-rtl .gridify-plus-lightbox__next svg {
+    transform: scaleX(-1);
+}
+
+.gridify-plus-lightbox__figure {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+}
+
+.gridify-plus-lightbox__image {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+    transition: opacity 0.2s ease;
+}
+
+.gridify-plus-lightbox.is-loading .gridify-plus-lightbox__image {
+    opacity: 0.35;
+}
+
+/* A ring that turns while the full-size image is on its way. */
+.gridify-plus-lightbox.is-loading .gridify-plus-lightbox__stage::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 36px;
+    height: 36px;
+    margin: auto;
+    border: 3px solid var(--gp-lb-control);
+    border-block-start-color: var(--gp-lb-accent);
+    border-radius: 50%;
+    pointer-events: none;
+    /* Fast connections never see it. */
+    animation: gridify-plus-lightbox-spin 0.8s linear 0.25s infinite both;
+    opacity: 0;
+}
+
+@keyframes gridify-plus-lightbox-spin {
+    from { opacity: 1; transform: rotate(0deg); }
+    to { opacity: 1; transform: rotate(360deg); }
+}
+
+.gridify-plus-lightbox__caption {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 2px;
+    max-width: 70ch;
+    padding: 10px 12px 0;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.gridify-plus-lightbox__thumbs {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+/* Centers the strip while still letting it scroll when it overflows. */
+.gridify-plus-lightbox__thumbs::before,
+.gridify-plus-lightbox__thumbs::after {
+    content: "";
+    flex: 1 0 0;
+}
+
+.gridify-plus-lightbox__thumb {
+    flex: 0 0 auto;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--gp-lb-control);
+    overflow: hidden;
+    opacity: 0.55;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.gridify-plus-lightbox__thumb:hover {
+    opacity: 0.85;
+}
+
+.gridify-plus-lightbox__thumb[aria-current="true"] {
+    opacity: 1;
+    outline: 2px solid var(--gp-lb-accent);
+    outline-offset: -2px;
+}
+
+.gridify-plus-lightbox__thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gridify-plus-lightbox:not([open]) {
+    display: none;
+}
+
+@media (max-width: 600px) {
+    .gridify-plus-lightbox__stage {
+        padding: 0;
+    }
+
+    .gridify-plus-lightbox__prev,
+    .gridify-plus-lightbox__next {
+        inset-block-start: auto;
+        inset-block-end: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gridify-plus-lightbox[open] {
+        animation: none;
+    }
+
+    .gridify-plus-lightbox__image,
+    .gridify-plus-lightbox__button,
+    .gridify-plus-lightbox__thumb {
+        transition: none;
+    }
+
+    /* Still shown, but it does not turn. */
+    .gridify-plus-lightbox.is-loading .gridify-plus-lightbox__stage::after {
+        animation: none;
+        opacity: 1;
+    }
+}
+
+/* Video player */
+
+.gridify-plus-lightbox__player {
+    flex: 0 1 auto;
+    height: 100%;
+    max-width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    background: #000;
+}
+
+.gridify-plus-lightbox__player iframe,
+.gridify-plus-lightbox__player video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Share menu */
+
+.gridify-plus-lightbox__toolbar {
+    position: relative;
+}
+
+.gridify-plus-lightbox__share-menu {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline-end: 12px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    min-width: 160px;
+    padding: 6px;
+    border-radius: 8px;
+    background: var(--gp-lb-color);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.gridify-plus-lightbox__share-link {
+    padding: 10px 12px;
+    border-radius: 4px;
+    /* Inverts the scheme so the menu stands out from the viewer. */
+    color: var(--gp-lb-bg);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.gridify-plus-lightbox__share-link:hover {
+    background: rgba(125, 125, 125, 0.22);
+}
+
+.gridify-plus-lightbox__share-link:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+}

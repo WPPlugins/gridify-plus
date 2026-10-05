@@ -1,0 +1,38 @@
+/* Shared by every Gridify Plus widget: keyboard focus, reduced motion, masonry cards. */
+
+.gridify-plus a:focus-visible,
+.gridify-plus button:focus-visible,
+.gridify-plus [tabindex]:focus-visible,
+.gridify-plus-pagination a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.gridify-plus-load-more-button:focus-visible {
+    outline-color: #2b2d42;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gridify-plus *,
+    .gridify-plus *::before,
+    .gridify-plus *::after,
+    .gridify-plus-pagination * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Masonry for card grids (Post Grid, Product Grid). */
+
+.gridify-plus div.gridify-plus-masonry {
+    display: block;
+    columns: var(--gp-columns, 3);
+    column-gap: var(--gp-gap, 30px);
+}
+
+.gridify-plus div.gridify-plus-masonry > * {
+    break-inside: avoid;
+    margin-block-end: var(--gp-gap, 30px);
+}

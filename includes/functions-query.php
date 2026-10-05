@@ -281,8 +281,9 @@ if ( ! function_exists( 'gridifyplus_pagination' ) ) {
 		if ( $paged > 1 ) {
 			echo '<li>' . wp_kses_post(
 				sprintf(
-					'<a href="%s" class="prev page-numbers"><span class="eicon-arrow-left"></span></a>',
-					esc_url( get_pagenum_link( $paged - 1 ) )
+					'<a href="%1$s" class="prev page-numbers" aria-label="%2$s"><span class="eicon-arrow-left" aria-hidden="true"></span></a>',
+					esc_url( get_pagenum_link( $paged - 1 ) ),
+					esc_attr__( 'Previous page', 'gridify-plus' )
 				)
 			) . '</li>' . "\n";
 		}
@@ -299,7 +300,7 @@ if ( ! function_exists( 'gridifyplus_pagination' ) ) {
 		foreach ( array_unique( array_filter( $links ) ) as $link ) {
 			$link  = (int) $link;
 			$class = ( $paged === $link ) ? 'gridify-plus-active' : '';
-			echo '<li' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . '><a href="' . esc_url( get_pagenum_link( $link ) ) . '">' . esc_html( (string) $link ) . '</a></li>' . "\n";
+			echo '<li' . ( $class ? ' class="' . esc_attr( $class ) . '"' : '' ) . '><a href="' . esc_url( get_pagenum_link( $link ) ) . '"' . ( $class ? ' aria-current="page"' : '' ) . '>' . esc_html( (string) $link ) . '</a></li>' . "\n";
 		}
 
 		if ( ! in_array( $max, $links, true ) ) {
@@ -313,8 +314,9 @@ if ( ! function_exists( 'gridifyplus_pagination' ) ) {
 		if ( $paged < $max ) {
 			echo '<li>' . wp_kses_post(
 				sprintf(
-					'<a href="%s" class="next page-numbers"><span class="eicon-arrow-right"></span></a>',
-					esc_url( get_pagenum_link( $paged + 1 ) )
+					'<a href="%1$s" class="next page-numbers" aria-label="%2$s"><span class="eicon-arrow-right" aria-hidden="true"></span></a>',
+					esc_url( get_pagenum_link( $paged + 1 ) ),
+					esc_attr__( 'Next page', 'gridify-plus' )
 				)
 			) . '</li>' . "\n";
 		}

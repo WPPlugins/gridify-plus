@@ -1,0 +1,2050 @@
+# Copyright (C) 2026 WPXERO
+# This file is distributed under the GPLv3 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Gridify Plus 1.2.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/gridify-plus\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-05T04:27:06+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: gridify-plus\n"
+
+#. Plugin Name of the plugin
+#: gridify-plus.php
+#: includes/admin/functions-admin.php:621
+#: includes/admin/functions-admin.php:622
+#: includes/admin/functions-admin.php:644
+#: includes/class-gridify-plus.php:113
+msgid "Gridify Plus"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: gridify-plus.php
+msgid "https://wordpress.org/plugins/gridify-plus/"
+msgstr ""
+
+#. Description of the plugin
+#: gridify-plus.php
+msgid "Image galleries, post grids and WooCommerce product grids — responsive layouts, lightbox, filters and sliders. Use the shortcode anywhere, or the Elementor widgets."
+msgstr ""
+
+#. Author of the plugin
+#: gridify-plus.php
+msgid "WPXERO"
+msgstr ""
+
+#. Author URI of the plugin
+#: gridify-plus.php
+msgid "https://wpxero.com/gridify-plus/"
+msgstr ""
+
+#: includes/admin/functions-admin.php:77
+#: widgets/image-gallery.php:719
+msgid "Full size"
+msgstr ""
+
+#: includes/admin/functions-admin.php:82
+#: includes/admin/functions-admin.php:86
+#: includes/admin/functions-admin.php:554
+#: widgets/image-gallery.php:114
+#: widgets/image-gallery.php:132
+#: widgets/post-grid.php:49
+#: widgets/post-grid.php:56
+#: widgets/product-grid.php:54
+#: widgets/product-grid.php:61
+msgid "Layout"
+msgstr ""
+
+#: includes/admin/functions-admin.php:89
+#: widgets/image-gallery.php:136
+#: widgets/post-grid.php:60
+#: widgets/product-grid.php:65
+msgid "Grid"
+msgstr ""
+
+#: includes/admin/functions-admin.php:90
+#: includes/controls/functions-controls.php:105
+#: widgets/image-gallery.php:137
+#: widgets/post-grid.php:61
+#: widgets/product-grid.php:66
+msgid "Masonry"
+msgstr ""
+
+#: includes/admin/functions-admin.php:91
+#: widgets/image-gallery.php:138
+msgid "Justified rows"
+msgstr ""
+
+#: includes/admin/functions-admin.php:92
+#: includes/admin/functions-admin.php:185
+#: includes/class-gridify-plus.php:271
+#: includes/controls/functions-controls.php:120
+#: includes/controls/functions-controls.php:205
+#: widgets/image-gallery.php:139
+#: widgets/post-grid.php:62
+#: widgets/product-grid.php:67
+msgid "Slider"
+msgstr ""
+
+#: includes/admin/functions-admin.php:97
+#: includes/admin/functions-admin.php:558
+#: widgets/image-gallery.php:147
+#: widgets/post-grid.php:70
+#: widgets/product-grid.php:75
+msgid "Columns"
+msgstr ""
+
+#: includes/admin/functions-admin.php:111
+#: widgets/image-gallery.php:169
+msgid "Row height"
+msgstr ""
+
+#: includes/admin/functions-admin.php:115
+#: widgets/image-gallery.php:180
+msgid "Rows are about this tall. Each row is adjusted slightly so it fills the full width."
+msgstr ""
+
+#: includes/admin/functions-admin.php:120
+#: includes/admin/functions-admin.php:570
+#: includes/controls/functions-controls.php:494
+#: widgets/image-gallery.php:191
+msgid "Space between"
+msgstr ""
+
+#: includes/admin/functions-admin.php:127
+#: widgets/image-gallery.php:209
+msgid "Image shape"
+msgstr ""
+
+#: includes/admin/functions-admin.php:130
+#: widgets/image-gallery.php:213
+msgid "Original"
+msgstr ""
+
+#: includes/admin/functions-admin.php:131
+#: includes/admin/functions-admin.php:580
+#: widgets/image-gallery.php:214
+msgid "Square"
+msgstr ""
+
+#: includes/admin/functions-admin.php:132
+#: includes/admin/functions-admin.php:581
+#: widgets/image-gallery.php:215
+msgid "Standard (4:3)"
+msgstr ""
+
+#: includes/admin/functions-admin.php:133
+#: includes/admin/functions-admin.php:582
+#: widgets/image-gallery.php:216
+msgid "Photo (3:2)"
+msgstr ""
+
+#: includes/admin/functions-admin.php:134
+#: includes/admin/functions-admin.php:583
+#: widgets/image-gallery.php:217
+msgid "Wide (16:9)"
+msgstr ""
+
+#: includes/admin/functions-admin.php:135
+#: includes/admin/functions-admin.php:584
+#: widgets/image-gallery.php:218
+msgid "Portrait (3:4)"
+msgstr ""
+
+#: includes/admin/functions-admin.php:137
+#: widgets/image-gallery.php:220
+msgid "Images are cropped to fit. \"Original\" keeps each image as it is."
+msgstr ""
+
+#: includes/admin/functions-admin.php:142
+#: widgets/image-gallery.php:230
+msgid "Make first image large"
+msgstr ""
+
+#: includes/admin/functions-admin.php:144
+#: widgets/image-gallery.php:233
+msgid "The first image spans the full width above the rest."
+msgstr ""
+
+#: includes/admin/functions-admin.php:150
+#: widgets/image-gallery.php:241
+msgid "Last row"
+msgstr ""
+
+#: includes/admin/functions-admin.php:153
+#: widgets/image-gallery.php:245
+msgid "Keep image size"
+msgstr ""
+
+#: includes/admin/functions-admin.php:154
+#: widgets/image-gallery.php:246
+msgid "Stretch to fill"
+msgstr ""
+
+#: includes/admin/functions-admin.php:156
+#: widgets/image-gallery.php:248
+msgid "What to do when the last row has too few images to fill the width."
+msgstr ""
+
+#: includes/admin/functions-admin.php:162
+#: widgets/image-gallery.php:78
+#: widgets/post-grid.php:193
+#: widgets/product-grid.php:232
+msgid "Order"
+msgstr ""
+
+#: includes/admin/functions-admin.php:165
+#: widgets/image-gallery.php:82
+msgid "As arranged"
+msgstr ""
+
+#: includes/admin/functions-admin.php:166
+#: widgets/image-gallery.php:83
+msgid "Newest first"
+msgstr ""
+
+#: includes/admin/functions-admin.php:167
+#: widgets/image-gallery.php:84
+msgid "Oldest first"
+msgstr ""
+
+#: includes/admin/functions-admin.php:168
+#: widgets/image-gallery.php:85
+msgid "Title (A to Z)"
+msgstr ""
+
+#: includes/admin/functions-admin.php:169
+#: widgets/image-gallery.php:86
+#: widgets/post-grid.php:185
+#: widgets/product-grid.php:224
+msgid "Random"
+msgstr ""
+
+#: includes/admin/functions-admin.php:175
+#: widgets/image-gallery.php:96
+msgid "Image quality"
+msgstr ""
+
+#: includes/admin/functions-admin.php:178
+#: widgets/image-gallery.php:100
+msgid "Larger sizes look sharper but load more slowly."
+msgstr ""
+
+#: includes/admin/functions-admin.php:190
+#: includes/controls/functions-controls.php:214
+msgid "Arrows"
+msgstr ""
+
+#: includes/admin/functions-admin.php:195
+#: includes/controls/functions-controls.php:224
+msgid "Dots"
+msgstr ""
+
+#: includes/admin/functions-admin.php:200
+#: includes/controls/functions-controls.php:234
+msgid "Loop"
+msgstr ""
+
+#: includes/admin/functions-admin.php:202
+#: includes/controls/functions-controls.php:238
+msgid "After the last slide, go back to the first."
+msgstr ""
+
+#: includes/admin/functions-admin.php:206
+#: includes/controls/functions-controls.php:245
+msgid "Play automatically"
+msgstr ""
+
+#: includes/admin/functions-admin.php:208
+#: includes/controls/functions-controls.php:249
+msgid "Visitors get a pause button. Does not play for visitors who turned off animations."
+msgstr ""
+
+#: includes/admin/functions-admin.php:212
+#: includes/controls/functions-controls.php:256
+msgid "Seconds per slide"
+msgstr ""
+
+#: includes/admin/functions-admin.php:220
+#: includes/controls/functions-controls.php:270
+msgid "Pause on hover"
+msgstr ""
+
+#: includes/admin/functions-admin.php:229
+#: widgets/image-gallery.php:262
+#: widgets/image-gallery.php:624
+msgid "Captions"
+msgstr ""
+
+#: includes/admin/functions-admin.php:233
+#: includes/admin/functions-admin.php:296
+#: widgets/image-gallery.php:270
+#: widgets/image-gallery.php:366
+msgid "Show captions"
+msgstr ""
+
+#: includes/admin/functions-admin.php:236
+#: includes/admin/functions-admin.php:250
+#: includes/admin/functions-admin.php:260
+#: includes/admin/functions-admin.php:373
+#: includes/controls/functions-controls.php:308
+#: widgets/image-gallery.php:274
+#: widgets/image-gallery.php:294
+#: widgets/image-gallery.php:308
+#: widgets/post-grid.php:311
+#: widgets/product-grid.php:374
+msgid "None"
+msgstr ""
+
+#: includes/admin/functions-admin.php:237
+#: widgets/image-gallery.php:275
+msgid "Below image"
+msgstr ""
+
+#: includes/admin/functions-admin.php:238
+#: widgets/image-gallery.php:276
+msgid "Over image"
+msgstr ""
+
+#: includes/admin/functions-admin.php:239
+#: widgets/image-gallery.php:277
+msgid "Over image on hover"
+msgstr ""
+
+#: includes/admin/functions-admin.php:244
+#: widgets/image-gallery.php:287
+msgid "Title from"
+msgstr ""
+
+#: includes/admin/functions-admin.php:247
+#: widgets/image-gallery.php:291
+msgid "Image title"
+msgstr ""
+
+#: includes/admin/functions-admin.php:248
+#: includes/admin/functions-admin.php:262
+#: widgets/image-gallery.php:292
+#: widgets/image-gallery.php:310
+msgid "Caption"
+msgstr ""
+
+#: includes/admin/functions-admin.php:249
+#: widgets/image-gallery.php:293
+msgid "Alt text"
+msgstr ""
+
+#: includes/admin/functions-admin.php:252
+#: widgets/image-gallery.php:296
+msgid "Uses the details you entered for each image in the Media Library."
+msgstr ""
+
+#: includes/admin/functions-admin.php:257
+#: widgets/image-gallery.php:304
+msgid "Text from"
+msgstr ""
+
+#: includes/admin/functions-admin.php:261
+#: widgets/image-gallery.php:309
+msgid "Description"
+msgstr ""
+
+#: includes/admin/functions-admin.php:268
+#: widgets/image-gallery.php:321
+msgid "Max lines"
+msgstr ""
+
+#: includes/admin/functions-admin.php:272
+#: widgets/image-gallery.php:326
+msgid "Longer captions are cut off with \"…\"."
+msgstr ""
+
+#: includes/admin/functions-admin.php:280
+#: widgets/image-gallery.php:340
+msgid "Click & Lightbox"
+msgstr ""
+
+#: includes/admin/functions-admin.php:284
+#: widgets/image-gallery.php:348
+msgid "When an image is clicked"
+msgstr ""
+
+#: includes/admin/functions-admin.php:287
+#: widgets/image-gallery.php:352
+msgid "Open lightbox"
+msgstr ""
+
+#: includes/admin/functions-admin.php:288
+#: widgets/image-gallery.php:353
+msgid "Open image file"
+msgstr ""
+
+#: includes/admin/functions-admin.php:289
+#: widgets/image-gallery.php:354
+msgid "Open custom link"
+msgstr ""
+
+#: includes/admin/functions-admin.php:290
+#: widgets/image-gallery.php:355
+msgid "Do nothing"
+msgstr ""
+
+#: includes/admin/functions-admin.php:292
+#: widgets/image-gallery.php:357
+msgid "The lightbox shows images full screen, one at a time, and plays videos. For custom links or videos, fill in \"Gallery link\" or \"Gallery video link\" on each image in the Media Library."
+msgstr ""
+
+#: includes/admin/functions-admin.php:302
+#: widgets/image-gallery.php:377
+msgid "Show thumbnails"
+msgstr ""
+
+#: includes/admin/functions-admin.php:304
+#: widgets/image-gallery.php:381
+msgid "A strip of small images along the bottom for jumping around."
+msgstr ""
+
+#: includes/admin/functions-admin.php:309
+#: widgets/image-gallery.php:389
+msgid "Show image counter"
+msgstr ""
+
+#: includes/admin/functions-admin.php:315
+#: widgets/image-gallery.php:400
+msgid "Share buttons"
+msgstr ""
+
+#: includes/admin/functions-admin.php:317
+#: widgets/image-gallery.php:404
+msgid "Lets visitors send an image to social networks or by email."
+msgstr ""
+
+#: includes/admin/functions-admin.php:322
+#: widgets/image-gallery.php:414
+msgid "Share to"
+msgstr ""
+
+#: includes/admin/functions-admin.php:329
+#: includes/class-gridify-plus.php:247
+#: widgets/image-gallery.php:424
+msgid "Email"
+msgstr ""
+
+#: includes/admin/functions-admin.php:336
+#: widgets/image-gallery.php:433
+msgid "Slideshow button"
+msgstr ""
+
+#: includes/admin/functions-admin.php:338
+#: widgets/image-gallery.php:437
+msgid "Lets visitors play the images automatically."
+msgstr ""
+
+#: includes/admin/functions-admin.php:344
+#: widgets/image-gallery.php:445
+msgid "Link to each image"
+msgstr ""
+
+#: includes/admin/functions-admin.php:346
+#: widgets/image-gallery.php:449
+msgid "Each image gets its own web address and a \"copy link\" button, so it can be shared directly."
+msgstr ""
+
+#: includes/admin/functions-admin.php:352
+#: widgets/image-gallery.php:457
+msgid "Color scheme"
+msgstr ""
+
+#: includes/admin/functions-admin.php:355
+#: widgets/image-gallery.php:461
+msgid "Dark"
+msgstr ""
+
+#: includes/admin/functions-admin.php:356
+#: widgets/image-gallery.php:462
+msgid "Light"
+msgstr ""
+
+#: includes/admin/functions-admin.php:365
+#: includes/controls/functions-controls.php:295
+msgid "Hover Effect"
+msgstr ""
+
+#: includes/admin/functions-admin.php:370
+#: includes/controls/functions-controls.php:304
+msgid "Effect"
+msgstr ""
+
+#: includes/admin/functions-admin.php:374
+#: includes/controls/functions-controls.php:309
+msgid "Zoom in"
+msgstr ""
+
+#: includes/admin/functions-admin.php:375
+#: includes/controls/functions-controls.php:310
+msgid "Lift up"
+msgstr ""
+
+#: includes/admin/functions-admin.php:376
+#: includes/controls/functions-controls.php:311
+msgid "Darken"
+msgstr ""
+
+#: includes/admin/functions-admin.php:377
+#: includes/controls/functions-controls.php:312
+msgid "Grey to color"
+msgstr ""
+
+#: includes/admin/functions-admin.php:378
+#: includes/controls/functions-controls.php:313
+msgid "Blurred to sharp"
+msgstr ""
+
+#: includes/admin/functions-admin.php:379
+#: includes/controls/functions-controls.php:314
+msgid "Shine"
+msgstr ""
+
+#: includes/admin/functions-admin.php:380
+#: includes/controls/functions-controls.php:315
+msgid "Tilt"
+msgstr ""
+
+#: includes/admin/functions-admin.php:382
+#: includes/controls/functions-controls.php:317
+msgid "What happens when a visitor points at an item. Touch screens show the item normally."
+msgstr ""
+
+#: includes/admin/functions-admin.php:386
+#: includes/controls/functions-controls.php:326
+msgid "Fade other items"
+msgstr ""
+
+#: includes/admin/functions-admin.php:388
+#: includes/controls/functions-controls.php:330
+msgid "The items not being pointed at become paler."
+msgstr ""
+
+#: includes/admin/functions-admin.php:396
+#: includes/controls/functions-controls.php:352
+#: includes/controls/functions-controls.php:459
+msgid "Filter Bar"
+msgstr ""
+
+#: includes/admin/functions-admin.php:400
+#: includes/controls/functions-controls.php:360
+msgid "Let visitors filter"
+msgstr ""
+
+#: includes/admin/functions-admin.php:402
+#: widgets/image-gallery.php:51
+msgid "Adds a row of choices above the gallery, one for each \"Gallery tag\". Add tags to images in the Media Library."
+msgstr ""
+
+#: includes/admin/functions-admin.php:406
+#: includes/admin/functions-admin.php:523
+#: includes/controls/functions-controls.php:373
+msgid "Style"
+msgstr ""
+
+#: includes/admin/functions-admin.php:409
+#: includes/controls/functions-controls.php:377
+msgid "Buttons"
+msgstr ""
+
+#: includes/admin/functions-admin.php:410
+#: includes/controls/functions-controls.php:378
+msgid "Dropdown"
+msgstr ""
+
+#: includes/admin/functions-admin.php:416
+#: includes/controls/functions-controls.php:387
+msgid "\"All\" label"
+msgstr ""
+
+#: includes/admin/functions-admin.php:418
+#: includes/controls/functions-controls.php:389
+#: includes/functions-filter.php:61
+msgid "All"
+msgstr ""
+
+#: includes/admin/functions-admin.php:419
+#: includes/controls/functions-controls.php:390
+msgid "The first choice, which shows everything."
+msgstr ""
+
+#: includes/admin/functions-admin.php:424
+#: includes/controls/functions-controls.php:427
+msgid "Allow several at once"
+msgstr ""
+
+#: includes/admin/functions-admin.php:426
+#: includes/controls/functions-controls.php:431
+msgid "Visitors can pick more than one group; items in any of them are shown."
+msgstr ""
+
+#: includes/admin/functions-admin.php:432
+#: includes/controls/functions-controls.php:443
+msgid "Show counts"
+msgstr ""
+
+#: includes/admin/functions-admin.php:434
+#: includes/controls/functions-controls.php:447
+msgid "Shows how many items are in each group."
+msgstr ""
+
+#: includes/admin/functions-admin.php:442
+#: widgets/image-gallery.php:477
+msgid "Load More"
+msgstr ""
+
+#: includes/admin/functions-admin.php:447
+#: widgets/image-gallery.php:486
+msgid "Show images"
+msgstr ""
+
+#: includes/admin/functions-admin.php:450
+#: widgets/image-gallery.php:490
+msgid "All at once"
+msgstr ""
+
+#: includes/admin/functions-admin.php:451
+#: widgets/image-gallery.php:491
+msgid "Load more button"
+msgstr ""
+
+#: includes/admin/functions-admin.php:452
+#: widgets/image-gallery.php:492
+#: widgets/post-grid.php:310
+#: widgets/product-grid.php:373
+msgid "Load as you scroll"
+msgstr ""
+
+#: includes/admin/functions-admin.php:454
+#: widgets/image-gallery.php:494
+msgid "For large galleries: show a first batch, then more on request. Hidden images are not downloaded until shown."
+msgstr ""
+
+#: includes/admin/functions-admin.php:458
+#: widgets/image-gallery.php:503
+msgid "Images per batch"
+msgstr ""
+
+#: includes/admin/functions-admin.php:466
+#: widgets/image-gallery.php:515
+msgid "Button text"
+msgstr ""
+
+#: includes/admin/functions-admin.php:468
+#: includes/class-gridify-plus.php:290
+#: includes/template-gallery.php:339
+#: widgets/image-gallery.php:517
+#: widgets/post-grid.php:321
+#: widgets/post-grid.php:1047
+#: widgets/product-grid.php:384
+#: widgets/product-grid.php:1153
+msgid "Load more"
+msgstr ""
+
+#: includes/admin/functions-admin.php:469
+#: widgets/image-gallery.php:518
+#: widgets/post-grid.php:322
+#: widgets/product-grid.php:385
+msgid "With \"Load as you scroll\" the button stays as a fallback for keyboard users."
+msgstr ""
+
+#: includes/admin/functions-admin.php:476
+msgid "Watermark"
+msgstr ""
+
+#: includes/admin/functions-admin.php:480
+msgid "Watermark text"
+msgstr ""
+
+#: includes/admin/functions-admin.php:482
+msgid "For example: © Your Name"
+msgstr ""
+
+#: includes/admin/functions-admin.php:484
+msgid "Written on every image in this gallery. Leave empty for no watermark. Your original files are not changed, and can still be opened by anyone who has their direct address."
+msgstr ""
+
+#: includes/admin/functions-admin.php:485
+msgid "Your server cannot add watermarks (it lacks the GD image library with FreeType). Ask your host to enable it."
+msgstr ""
+
+#: includes/admin/functions-admin.php:489
+msgid "Position"
+msgstr ""
+
+#: includes/admin/functions-admin.php:492
+msgid "Bottom right"
+msgstr ""
+
+#: includes/admin/functions-admin.php:493
+msgid "Bottom left"
+msgstr ""
+
+#: includes/admin/functions-admin.php:494
+#: includes/controls/functions-controls.php:407
+#: widgets/image-gallery.php:672
+#: widgets/post-grid.php:904
+#: widgets/product-grid.php:1009
+msgid "Center"
+msgstr ""
+
+#: includes/admin/functions-admin.php:501
+msgid "Strength"
+msgstr ""
+
+#: includes/admin/functions-admin.php:505
+msgid "100 is solid white text; lower numbers are more see-through."
+msgstr ""
+
+#: includes/admin/functions-admin.php:511
+msgid "Text size"
+msgstr ""
+
+#: includes/admin/functions-admin.php:515
+msgid "As a share of the image width, so it looks the same on small and large images."
+msgstr ""
+
+#: includes/admin/functions-admin.php:527
+#: includes/admin/functions-admin.php:590
+#: includes/controls/functions-controls.php:512
+#: widgets/image-gallery.php:540
+msgid "Rounded corners"
+msgstr ""
+
+#: includes/admin/functions-admin.php:534
+#: widgets/image-gallery.php:558
+msgid "Photo frame"
+msgstr ""
+
+#: includes/admin/functions-admin.php:536
+#: widgets/image-gallery.php:561
+msgid "Adds a white border and a slight tilt, like an instant print."
+msgstr ""
+
+#: includes/admin/functions-admin.php:577
+msgid "Cover shape"
+msgstr ""
+
+#: includes/admin/functions-admin.php:586
+msgid "Each cover is the first image of its gallery, cropped to fit."
+msgstr ""
+
+#: includes/admin/functions-admin.php:597
+msgid "Show number of images"
+msgstr ""
+
+#: includes/admin/functions-admin.php:647
+msgid "Gridify Plus needs JavaScript to manage galleries."
+msgstr ""
+
+#: includes/admin/functions-admin.php:800
+#: includes/functions-saved-gallery.php:51
+#: build/admin.js:1
+#: build/admin.js:2
+msgid "Galleries"
+msgstr ""
+
+#. translators: %d: number of items.
+#: includes/class-gridify-plus.php:189
+#, php-format
+msgid "Showing %d items"
+msgstr ""
+
+#. translators: %d: number of images.
+#: includes/class-gridify-plus.php:206
+#, php-format
+msgid "%d more images shown"
+msgstr ""
+
+#: includes/class-gridify-plus.php:234
+msgid "Image viewer"
+msgstr ""
+
+#: includes/class-gridify-plus.php:235
+msgid "Close"
+msgstr ""
+
+#: includes/class-gridify-plus.php:236
+msgid "Previous image"
+msgstr ""
+
+#: includes/class-gridify-plus.php:237
+msgid "Next image"
+msgstr ""
+
+#. translators: 1: current image number, 2: total number of images.
+#: includes/class-gridify-plus.php:239
+#, php-format
+msgid "%1$d / %2$d"
+msgstr ""
+
+#. translators: %d: image number.
+#: includes/class-gridify-plus.php:241
+#, php-format
+msgid "Show image %d"
+msgstr ""
+
+#: includes/class-gridify-plus.php:242
+msgid "Copy link to this image"
+msgstr ""
+
+#: includes/class-gridify-plus.php:243
+msgid "Link copied"
+msgstr ""
+
+#: includes/class-gridify-plus.php:244
+msgid "Play slideshow"
+msgstr ""
+
+#: includes/class-gridify-plus.php:245
+msgid "Pause slideshow"
+msgstr ""
+
+#: includes/class-gridify-plus.php:246
+msgid "Share"
+msgstr ""
+
+#: includes/class-gridify-plus.php:248
+msgid "Video"
+msgstr ""
+
+#: includes/class-gridify-plus.php:272
+msgid "Previous"
+msgstr ""
+
+#: includes/class-gridify-plus.php:273
+msgid "Next"
+msgstr ""
+
+#. translators: %d: slide number.
+#: includes/class-gridify-plus.php:275
+#, php-format
+msgid "Go to slide %d"
+msgstr ""
+
+#: includes/class-gridify-plus.php:276
+msgid "Pause"
+msgstr ""
+
+#: includes/class-gridify-plus.php:277
+msgid "Play"
+msgstr ""
+
+#: includes/class-gridify-plus.php:291
+msgid "Loading…"
+msgstr ""
+
+#: includes/class-gridify-plus.php:292
+msgid "Could not load more. Try again"
+msgstr ""
+
+#. translators: 1: Plugin name 2: WooCommerce
+#: includes/class-gridify-plus.php:345
+#, php-format
+msgid "\"%1$s\" works best with \"%2$s\" installed and activated for product grids."
+msgstr ""
+
+#. translators: 1: Plugin name 2: Elementor 3: Minimum Elementor version
+#. translators: 1: Plugin name 2: PHP 3: Minimum PHP version
+#: includes/class-gridify-plus.php:361
+#: includes/class-gridify-plus.php:378
+#, php-format
+msgid "\"%1$s\" requires \"%2$s\" version %3$s or greater."
+msgstr ""
+
+#: includes/controls/functions-controls.php:33
+#: build/admin.js:7
+msgid "Advanced"
+msgstr ""
+
+#: includes/controls/functions-controls.php:58
+msgid "Reset this section"
+msgstr ""
+
+#: includes/controls/functions-controls.php:60
+#: build/admin.js:7
+msgid "Reset to default"
+msgstr ""
+
+#: includes/controls/functions-controls.php:101
+msgid "Clean grid"
+msgstr ""
+
+#: includes/controls/functions-controls.php:109
+msgid "Justified"
+msgstr ""
+
+#: includes/controls/functions-controls.php:130
+#: widgets/product-grid.php:202
+msgid "Featured"
+msgstr ""
+
+#: includes/controls/functions-controls.php:140
+msgid "Framed prints"
+msgstr ""
+
+#: includes/controls/functions-controls.php:398
+#: widgets/image-gallery.php:664
+#: widgets/post-grid.php:896
+#: widgets/product-grid.php:1001
+msgid "Alignment"
+msgstr ""
+
+#: includes/controls/functions-controls.php:403
+#: widgets/image-gallery.php:668
+msgid "Start"
+msgstr ""
+
+#: includes/controls/functions-controls.php:411
+#: widgets/image-gallery.php:676
+msgid "End"
+msgstr ""
+
+#: includes/controls/functions-controls.php:474
+#: widgets/image-gallery.php:641
+msgid "Text color"
+msgstr ""
+
+#: includes/controls/functions-controls.php:475
+msgid "Selected text color"
+msgstr ""
+
+#: includes/controls/functions-controls.php:476
+msgid "Selected background"
+msgstr ""
+
+#: includes/functions-album.php:38
+#: build/admin.js:2
+msgid "Albums"
+msgstr ""
+
+#: includes/functions-album.php:39
+msgid "Album"
+msgstr ""
+
+#: includes/functions-album.php:97
+msgid "Gallery not found."
+msgstr ""
+
+#: includes/functions-album.php:148
+#: includes/functions-album.php:202
+#: build/admin.js:1
+msgid "All galleries"
+msgstr ""
+
+#: includes/functions-album.php:238
+msgid "Password needed"
+msgstr ""
+
+#. translators: %d: number of images in the gallery.
+#. translators: %d: number of images.
+#: includes/functions-album.php:243
+#: build/admin.js:2
+#, php-format,js-format
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/functions-album.php:280
+msgid "This album has no galleries with images yet, or was deleted. Only people who can edit see this note."
+msgstr ""
+
+#: includes/functions-block.php:44
+#: build/block.js:1
+msgid "Gridify Plus Gallery"
+msgstr ""
+
+#: includes/functions-block.php:45
+msgid "Show a gallery you built in Gridify Plus."
+msgstr ""
+
+#: includes/functions-filter.php:26
+#: includes/functions-filter.php:34
+msgid "Gallery tags"
+msgstr ""
+
+#: includes/functions-filter.php:27
+msgid "Gallery tag"
+msgstr ""
+
+#: includes/functions-filter.php:28
+msgid "Search gallery tags"
+msgstr ""
+
+#: includes/functions-filter.php:29
+msgid "All gallery tags"
+msgstr ""
+
+#: includes/functions-filter.php:30
+msgid "Edit gallery tag"
+msgstr ""
+
+#: includes/functions-filter.php:31
+msgid "Update gallery tag"
+msgstr ""
+
+#: includes/functions-filter.php:32
+msgid "Add new gallery tag"
+msgstr ""
+
+#: includes/functions-filter.php:33
+msgid "New gallery tag name"
+msgstr ""
+
+#: includes/functions-filter.php:179
+#: includes/functions-filter.php:186
+msgid "Filter"
+msgstr ""
+
+#: includes/functions-media.php:27
+msgid "Gallery video link"
+msgstr ""
+
+#: includes/functions-media.php:30
+msgid "Turns this image into a video in Gridify Plus galleries: the image is the cover, and the video plays in the lightbox. Paste a YouTube or Vimeo link, or the address of an MP4 or WebM file."
+msgstr ""
+
+#: includes/functions-media.php:34
+msgid "Gallery link"
+msgstr ""
+
+#: includes/functions-media.php:37
+msgid "Where this image leads when a Gridify Plus gallery is set to \"Open custom link\"."
+msgstr ""
+
+#: includes/functions-protection.php:220
+msgid "That password is not right. Please try again."
+msgstr ""
+
+#: includes/functions-protection.php:221
+msgid "Too many tries. Please wait 15 minutes and try again."
+msgstr ""
+
+#: includes/functions-protection.php:222
+msgid "This page was open for a long time. Please enter the password again."
+msgstr ""
+
+#: includes/functions-protection.php:228
+msgid "This gallery is protected. Enter the password to view it."
+msgstr ""
+
+#: includes/functions-protection.php:232
+#: build/admin.js:3
+#: build/admin.js:7
+#: build/admin.js:8
+msgid "Password"
+msgstr ""
+
+#: includes/functions-protection.php:235
+msgid "View gallery"
+msgstr ""
+
+#: includes/functions-protection.php:275
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/functions-query.php:286
+msgid "Previous page"
+msgstr ""
+
+#: includes/functions-query.php:319
+msgid "Next page"
+msgstr ""
+
+#: includes/functions-saved-gallery.php:52
+#: widgets/saved-gallery.php:48
+#: widgets/saved-gallery.php:56
+#: build/block.js:1
+msgid "Gallery"
+msgstr ""
+
+#: includes/functions-saved-gallery.php:291
+msgid "Gridify Plus:"
+msgstr ""
+
+#: includes/functions-saved-gallery.php:294
+msgid "Open Gridify Plus"
+msgstr ""
+
+#: includes/functions-saved-gallery.php:311
+msgid "This gallery has no images yet, or was deleted. Only people who can edit see this note."
+msgstr ""
+
+#. translators: %d: position of the video in the gallery.
+#: includes/template-gallery.php:213
+#, php-format
+msgid "Play video %d"
+msgstr ""
+
+#. translators: %d: position of the image in the gallery.
+#: includes/template-gallery.php:215
+#, php-format
+msgid "Open image %d"
+msgstr ""
+
+#: includes/template-tags.php:59
+msgid "Sale"
+msgstr ""
+
+#: widgets/image-gallery.php:20
+msgid "Image Gallery"
+msgstr ""
+
+#: widgets/image-gallery.php:60
+#: widgets/image-gallery.php:68
+#: widgets/image-gallery.php:532
+#: build/admin.js:1
+#: build/admin.js:7
+msgid "Images"
+msgstr ""
+
+#: widgets/image-gallery.php:122
+#: build/admin.js:8
+msgid "Quick style"
+msgstr ""
+
+#: widgets/image-gallery.php:125
+msgid "One click sets layout, spacing and captions together. Fine-tune below."
+msgstr ""
+
+#: widgets/image-gallery.php:568
+#: widgets/post-grid.php:350
+#: widgets/post-grid.php:415
+#: widgets/post-grid.php:796
+#: widgets/post-grid.php:824
+#: widgets/post-grid.php:878
+#: widgets/post-grid.php:983
+#: widgets/product-grid.php:413
+#: widgets/product-grid.php:478
+#: widgets/product-grid.php:901
+#: widgets/product-grid.php:929
+#: widgets/product-grid.php:983
+#: widgets/product-grid.php:1088
+msgid "Background"
+msgstr ""
+
+#: widgets/image-gallery.php:570
+msgid "Shown while an image loads and behind transparent images."
+msgstr ""
+
+#: widgets/image-gallery.php:589
+#: widgets/post-grid.php:343
+#: widgets/post-grid.php:453
+#: widgets/post-grid.php:780
+#: widgets/post-grid.php:967
+#: widgets/product-grid.php:406
+#: widgets/product-grid.php:516
+#: widgets/product-grid.php:885
+#: widgets/product-grid.php:1072
+msgid "Normal"
+msgstr ""
+
+#: widgets/image-gallery.php:602
+#: widgets/post-grid.php:408
+#: widgets/post-grid.php:492
+#: widgets/post-grid.php:808
+#: widgets/product-grid.php:471
+#: widgets/product-grid.php:555
+#: widgets/product-grid.php:913
+msgid "Hover"
+msgstr ""
+
+#: widgets/image-gallery.php:652
+msgid "Overlay color"
+msgstr ""
+
+#: widgets/image-gallery.php:689
+#: widgets/post-grid.php:358
+#: widgets/post-grid.php:746
+#: widgets/post-grid.php:923
+#: widgets/product-grid.php:421
+#: widgets/product-grid.php:851
+#: widgets/product-grid.php:1028
+msgid "Padding"
+msgstr ""
+
+#: widgets/image-gallery.php:792
+msgid "Choose images in the panel to build your gallery."
+msgstr ""
+
+#: widgets/post-grid.php:20
+msgid "Post Grid"
+msgstr ""
+
+#: widgets/post-grid.php:64
+#: widgets/product-grid.php:69
+msgid "Grid keeps rows level. Masonry packs cards of different heights tightly, like a pinboard. Slider shows one row that visitors swipe through."
+msgstr ""
+
+#: widgets/post-grid.php:89
+#: widgets/product-grid.php:94
+msgid "Items Gap"
+msgstr ""
+
+#: widgets/post-grid.php:104
+msgid "Adds a row of choices above the grid, one for each post category shown."
+msgstr ""
+
+#: widgets/post-grid.php:109
+#: widgets/product-grid.php:114
+msgid "Query"
+msgstr ""
+
+#: widgets/post-grid.php:115
+msgid "Post Type"
+msgstr ""
+
+#: widgets/post-grid.php:118
+msgid "Post"
+msgstr ""
+
+#: widgets/post-grid.php:127
+msgid "Post Limit"
+msgstr ""
+
+#: widgets/post-grid.php:135
+#: widgets/product-grid.php:142
+msgctxt "Posts Query Control"
+msgid "Source"
+msgstr ""
+
+#: widgets/post-grid.php:138
+#: widgets/product-grid.php:145
+msgid "Show All"
+msgstr ""
+
+#: widgets/post-grid.php:139
+#: widgets/product-grid.php:146
+msgid "Manual Selection"
+msgstr ""
+
+#: widgets/post-grid.php:149
+#: widgets/product-grid.php:155
+msgid "Categories"
+msgstr ""
+
+#: widgets/post-grid.php:164
+msgid "Exclude Posts(s)"
+msgstr ""
+
+#: widgets/post-grid.php:168
+msgid "Write post id here, if you want to exclude multiple posts so use comma as separator. Such as 1 , 2"
+msgstr ""
+
+#: widgets/post-grid.php:178
+#: widgets/product-grid.php:216
+msgid "Order by"
+msgstr ""
+
+#: widgets/post-grid.php:182
+#: widgets/product-grid.php:220
+msgid "Date"
+msgstr ""
+
+#: widgets/post-grid.php:183
+#: widgets/post-grid.php:534
+#: widgets/product-grid.php:221
+#: widgets/product-grid.php:597
+msgid "Title"
+msgstr ""
+
+#: widgets/post-grid.php:184
+msgid "ID"
+msgstr ""
+
+#: widgets/post-grid.php:197
+#: widgets/product-grid.php:236
+msgid "Descending"
+msgstr ""
+
+#: widgets/post-grid.php:198
+#: widgets/product-grid.php:237
+msgid "Ascending"
+msgstr ""
+
+#: widgets/post-grid.php:206
+msgid "Ignore Sticky Posts"
+msgstr ""
+
+#: widgets/post-grid.php:209
+msgid "Turn off to let sticky posts behave like the main blog loop."
+msgstr ""
+
+#: widgets/post-grid.php:219
+#: widgets/product-grid.php:262
+msgid "Display Elements"
+msgstr ""
+
+#: widgets/post-grid.php:227
+#: widgets/product-grid.php:270
+msgid "Show Featured Image"
+msgstr ""
+
+#: widgets/post-grid.php:236
+#: widgets/product-grid.php:291
+msgid "Show Title"
+msgstr ""
+
+#: widgets/post-grid.php:245
+msgid "Show Date"
+msgstr ""
+
+#: widgets/post-grid.php:254
+msgid "Show Excerpt"
+msgstr ""
+
+#: widgets/post-grid.php:263
+msgid "Excerpt Words"
+msgstr ""
+
+#: widgets/post-grid.php:275
+msgid "Show Author Row"
+msgstr ""
+
+#: widgets/post-grid.php:285
+#: widgets/product-grid.php:348
+msgid "Show Category Badge"
+msgstr ""
+
+#: widgets/post-grid.php:296
+#: widgets/post-grid.php:849
+#: widgets/product-grid.php:359
+#: widgets/product-grid.php:954
+msgid "Pagination"
+msgstr ""
+
+#: widgets/post-grid.php:304
+#: widgets/product-grid.php:367
+msgid "Pagination Type"
+msgstr ""
+
+#: widgets/post-grid.php:308
+#: widgets/product-grid.php:371
+msgid "Page Numbers"
+msgstr ""
+
+#: widgets/post-grid.php:309
+#: widgets/product-grid.php:372
+msgid "Load More (AJAX)"
+msgstr ""
+
+#: widgets/post-grid.php:319
+#: widgets/product-grid.php:382
+msgid "Load More Button Text"
+msgstr ""
+
+#: widgets/post-grid.php:333
+msgid "Posts"
+msgstr ""
+
+#: widgets/post-grid.php:369
+#: widgets/post-grid.php:564
+#: widgets/post-grid.php:757
+#: widgets/product-grid.php:432
+#: widgets/product-grid.php:627
+#: widgets/product-grid.php:862
+msgid "Margin"
+msgstr ""
+
+#: widgets/post-grid.php:381
+#: widgets/post-grid.php:728
+#: widgets/post-grid.php:889
+#: widgets/post-grid.php:994
+#: widgets/product-grid.php:444
+#: widgets/product-grid.php:833
+#: widgets/product-grid.php:994
+#: widgets/product-grid.php:1099
+msgid "Border"
+msgstr ""
+
+#: widgets/post-grid.php:388
+#: widgets/post-grid.php:735
+#: widgets/product-grid.php:451
+#: widgets/product-grid.php:840
+msgid "Radius"
+msgstr ""
+
+#: widgets/post-grid.php:423
+#: widgets/post-grid.php:834
+#: widgets/product-grid.php:486
+#: widgets/product-grid.php:939
+msgid "Border Color"
+msgstr ""
+
+#: widgets/post-grid.php:443
+#: widgets/post-grid.php:606
+#: widgets/product-grid.php:506
+#: widgets/product-grid.php:669
+msgid "Image"
+msgstr ""
+
+#: widgets/post-grid.php:460
+#: widgets/post-grid.php:499
+#: widgets/product-grid.php:523
+#: widgets/product-grid.php:562
+msgid "Image Border"
+msgstr ""
+
+#: widgets/post-grid.php:468
+#: widgets/post-grid.php:507
+#: widgets/post-grid.php:594
+#: widgets/product-grid.php:531
+#: widgets/product-grid.php:570
+#: widgets/product-grid.php:657
+msgid "Border Radius"
+msgstr ""
+
+#: widgets/post-grid.php:542
+#: widgets/post-grid.php:641
+#: widgets/post-grid.php:681
+#: widgets/post-grid.php:786
+#: widgets/post-grid.php:814
+#: widgets/post-grid.php:868
+#: widgets/post-grid.php:973
+#: widgets/product-grid.php:605
+#: widgets/product-grid.php:704
+#: widgets/product-grid.php:744
+#: widgets/product-grid.php:891
+#: widgets/product-grid.php:919
+#: widgets/product-grid.php:973
+#: widgets/product-grid.php:1078
+msgid "Color"
+msgstr ""
+
+#: widgets/post-grid.php:553
+#: widgets/post-grid.php:652
+#: widgets/product-grid.php:616
+#: widgets/product-grid.php:715
+msgid "Hover Color"
+msgstr ""
+
+#: widgets/post-grid.php:577
+#: widgets/post-grid.php:664
+#: widgets/post-grid.php:693
+#: widgets/post-grid.php:769
+#: widgets/post-grid.php:956
+#: widgets/product-grid.php:640
+#: widgets/product-grid.php:727
+#: widgets/product-grid.php:756
+#: widgets/product-grid.php:815
+#: widgets/product-grid.php:874
+#: widgets/product-grid.php:1061
+msgid "Typography"
+msgstr ""
+
+#: widgets/post-grid.php:586
+msgid "Author"
+msgstr ""
+
+#: widgets/post-grid.php:615
+#: widgets/post-grid.php:701
+#: widgets/product-grid.php:678
+#: widgets/product-grid.php:764
+msgid "Spacing"
+msgstr ""
+
+#: widgets/post-grid.php:632
+#: widgets/product-grid.php:695
+#: build/admin.js:3
+msgid "Name"
+msgstr ""
+
+#: widgets/post-grid.php:672
+#: widgets/product-grid.php:735
+msgid "Role"
+msgstr ""
+
+#: widgets/post-grid.php:720
+#: widgets/product-grid.php:825
+msgid "Category"
+msgstr ""
+
+#: widgets/post-grid.php:862
+#: widgets/product-grid.php:967
+msgid "Active"
+msgstr ""
+
+#: widgets/post-grid.php:900
+#: widgets/product-grid.php:1005
+msgid "Left"
+msgstr ""
+
+#: widgets/post-grid.php:908
+#: widgets/product-grid.php:1013
+msgid "Right"
+msgstr ""
+
+#: widgets/post-grid.php:934
+#: widgets/product-grid.php:1039
+msgid "Top Spacing"
+msgstr ""
+
+#: widgets/post-grid.php:944
+#: widgets/product-grid.php:1049
+msgid "Space Between"
+msgstr ""
+
+#: widgets/product-grid.php:20
+msgid "Product Grid"
+msgstr ""
+
+#: widgets/product-grid.php:109
+msgid "Adds a row of choices above the grid, one for each product category shown."
+msgstr ""
+
+#: widgets/product-grid.php:121
+msgid "Post type"
+msgstr ""
+
+#: widgets/product-grid.php:124
+msgid "Product"
+msgstr ""
+
+#: widgets/product-grid.php:133
+msgid "Product Limit"
+msgstr ""
+
+#: widgets/product-grid.php:170
+msgid "Tags"
+msgstr ""
+
+#: widgets/product-grid.php:185
+msgid "Exclude Product(s)"
+msgstr ""
+
+#: widgets/product-grid.php:189
+msgid "Write product id here, if you want to exclude multiple products so use comma as separator. Such as 1 , 2"
+msgstr ""
+
+#: widgets/product-grid.php:197
+msgid "Show Only"
+msgstr ""
+
+#: widgets/product-grid.php:201
+msgid "All (default)"
+msgstr ""
+
+#: widgets/product-grid.php:203
+msgid "On Sale"
+msgstr ""
+
+#: widgets/product-grid.php:204
+msgid "Best Selling"
+msgstr ""
+
+#: widgets/product-grid.php:205
+msgid "Top Rated"
+msgstr ""
+
+#: widgets/product-grid.php:206
+msgid "Recent"
+msgstr ""
+
+#: widgets/product-grid.php:222
+#: widgets/product-grid.php:782
+msgid "Price"
+msgstr ""
+
+#: widgets/product-grid.php:223
+msgid "Sales"
+msgstr ""
+
+#: widgets/product-grid.php:244
+msgid "Hide Free"
+msgstr ""
+
+#: widgets/product-grid.php:252
+msgid "Hide Out of Stock"
+msgstr ""
+
+#: widgets/product-grid.php:279
+msgid "Gallery Image on Hover"
+msgstr ""
+
+#: widgets/product-grid.php:281
+msgid "Uses first gallery image when available."
+msgstr ""
+
+#: widgets/product-grid.php:300
+msgid "Show Rating"
+msgstr ""
+
+#: widgets/product-grid.php:309
+msgid "Show Sale Badge"
+msgstr ""
+
+#: widgets/product-grid.php:321
+msgid "Show Seller / Author Row"
+msgstr ""
+
+#: widgets/product-grid.php:330
+msgid "Show Price"
+msgstr ""
+
+#: widgets/product-grid.php:339
+msgid "Show Add to Cart"
+msgstr ""
+
+#: widgets/product-grid.php:396
+msgid "Products"
+msgstr ""
+
+#: widgets/product-grid.php:649
+msgid "Seller/Vendor"
+msgstr ""
+
+#: widgets/product-grid.php:789
+msgid "Sale Color"
+msgstr ""
+
+#: widgets/product-grid.php:802
+msgid "Regular Color"
+msgstr ""
+
+#: widgets/saved-gallery.php:21
+msgid "Saved Gallery"
+msgstr ""
+
+#: widgets/saved-gallery.php:60
+msgid "Galleries are created and edited on the Gridify Plus screen in the WordPress admin. Changes there show up here automatically."
+msgstr ""
+
+#: widgets/saved-gallery.php:71
+msgid "Create or edit galleries"
+msgstr ""
+
+#: widgets/saved-gallery.php:85
+#: build/block.js:1
+msgid "Choose a gallery…"
+msgstr ""
+
+#: widgets/saved-gallery.php:97
+#: build/admin.js:1
+#: build/block.js:1
+msgid "Untitled gallery"
+msgstr ""
+
+#: widgets/saved-gallery.php:120
+msgid "This gallery has no images yet, or was deleted."
+msgstr ""
+
+#: widgets/saved-gallery.php:121
+msgid "Choose a gallery in the panel."
+msgstr ""
+
+#: build/admin.js:1
+msgid "New gallery"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Create your first gallery"
+msgstr ""
+
+#: build/admin.js:1
+msgid "No galleries yet. Create one, add images, then paste its shortcode into any page."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery name"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery saved."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The gallery could not be saved."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The gallery could not be loaded."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The galleries could not be loaded."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Delete this gallery?"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Pages using its shortcode will show nothing. Your images are not deleted."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery moved to the trash."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The gallery could not be deleted."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery preview"
+msgstr ""
+
+#: build/admin.js:1
+msgid "Add images to see your gallery here."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Search galleries"
+msgstr ""
+
+#: build/admin.js:1
+msgid "No galleries match your search."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery duplicated."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The gallery could not be duplicated."
+msgstr ""
+
+#: build/admin.js:1
+msgid "Gallery restored."
+msgstr ""
+
+#: build/admin.js:1
+msgid "The gallery could not be restored."
+msgstr ""
+
+#: build/admin.js:2
+msgid "New album"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Create your first album"
+msgstr ""
+
+#: build/admin.js:2
+msgid "No albums yet. An album shows several galleries as covers; choosing one opens it."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Untitled album"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album name"
+msgstr ""
+
+#: build/admin.js:2
+msgid "All albums"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album saved."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The album could not be saved."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The album could not be loaded."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The albums could not be loaded."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Delete this album?"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Pages using its shortcode will show nothing. Its galleries are not deleted."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album moved to the trash."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The album could not be deleted."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album preview"
+msgstr ""
+
+#: build/admin.js:2
+msgid "Add galleries to see your album here."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Search albums"
+msgstr ""
+
+#: build/admin.js:2
+msgid "No albums match your search."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album duplicated."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The album could not be duplicated."
+msgstr ""
+
+#: build/admin.js:2
+msgid "Album restored."
+msgstr ""
+
+#: build/admin.js:2
+msgid "The album could not be restored."
+msgstr ""
+
+#. translators: %d: number of galleries.
+#: build/admin.js:3
+#, js-format
+msgid "%d gallery"
+msgid_plural "%d galleries"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: how long ago, for example "2 hours ago".
+#: build/admin.js:4
+#, js-format
+msgid "Edited %s"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Shortcode"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Actions"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Edit"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Duplicate"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Delete"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Cancel"
+msgstr ""
+
+#: build/admin.js:4
+msgid "Undo"
+msgstr ""
+
+#. translators: %s: name of the gallery or album that was copied.
+#: build/admin.js:6
+#, js-format
+msgid "%s (copy)"
+msgstr ""
+
+#: build/admin.js:6
+msgid "The copy has no password. Set one in its editor if it needs protecting."
+msgstr ""
+
+#. translators: %s: gallery or album name.
+#: build/admin.js:7
+#, js-format
+msgid "More actions for %s"
+msgstr ""
+
+#: build/admin.js:7
+#: build/admin.js:8
+msgid "Desktop"
+msgstr ""
+
+#: build/admin.js:7
+#: build/admin.js:8
+msgid "Tablet"
+msgstr ""
+
+#: build/admin.js:7
+#: build/admin.js:8
+msgid "Mobile"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Save the gallery first, then you can set a password."
+msgstr ""
+
+#: build/admin.js:7
+msgid "The password could not be changed."
+msgstr ""
+
+#: build/admin.js:7
+msgid "A password is set. Visitors must enter it to see this gallery."
+msgstr ""
+
+#: build/admin.js:7
+msgid "No password. Anyone can see this gallery."
+msgstr ""
+
+#: build/admin.js:7
+msgid "New password"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Password saved."
+msgstr ""
+
+#: build/admin.js:7
+msgid "Change password"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Set password"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Password removed."
+msgstr ""
+
+#: build/admin.js:7
+msgid "Remove password"
+msgstr ""
+
+#: build/admin.js:7
+msgid "This takes effect straight away, without pressing Save. The gallery is hidden until the password is entered, but an image file can still be opened by anyone who already has its direct address."
+msgstr ""
+
+#: build/admin.js:7
+msgid "It may have been deleted, or the connection dropped."
+msgstr ""
+
+#: build/admin.js:7
+msgid "Saved"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Unsaved changes"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Not saved yet"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Paste this into any page or post"
+msgstr ""
+
+#: build/admin.js:7
+msgid "Save"
+msgstr ""
+
+#. translators: %d: number of further images not pictured.
+#: build/admin.js:8
+#, js-format
+msgid "+%d"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Add or arrange images"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Add images"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Galleries in this album"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Shown in the order you add them. Each cover is the first image of its gallery."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Choose galleries…"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Live preview"
+msgstr ""
+
+#: build/admin.js:8
+msgid "The preview could not be updated. Your changes are kept."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Try again"
+msgstr ""
+
+#: build/admin.js:8
+msgid "The settings could not be loaded."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Settings"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Setting saved."
+msgstr ""
+
+#: build/admin.js:8
+msgid "The setting could not be saved."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Delete all data when the plugin is deleted"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Removes every gallery, album, gallery tag, image link and watermarked copy when Gridify Plus is deleted from the Plugins screen. Your original images are never deleted. Leave this off to keep everything for a later reinstall."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Leave without saving?"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Your changes have not been saved and will be lost."
+msgstr ""
+
+#: build/admin.js:8
+msgid "Leave"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Keep editing"
+msgstr ""
+
+#: build/admin.js:8
+msgid "Help"
+msgstr ""
+
+#: build/block.js:1
+msgid "Edit this gallery"
+msgstr ""
+
+#: build/block.js:1
+msgid "You have no galleries yet. Create one, then choose it here."
+msgstr ""
+
+#: build/block.js:1
+msgid "Choose which gallery to show."
+msgstr ""
+
+#: build/block.js:1
+msgid "Create a gallery"
+msgstr ""

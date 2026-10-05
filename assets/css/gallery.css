@@ -1,0 +1,388 @@
+.gridify-plus-gallery {
+    --gp-columns: 3;
+    --gp-gap: 12px;
+    --gp-radius: 8px;
+    --gp-caption-pad: 12px;
+    --gp-caption-lines: 2;
+    display: grid;
+    grid-template-columns: repeat(var(--gp-columns), minmax(0, 1fr));
+    gap: var(--gp-gap);
+}
+
+.gridify-plus-gallery__item {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    /* Keeps hover shadows in step with the rounded image. */
+    border-radius: var(--gp-radius);
+}
+
+.gridify-plus-gallery__media {
+    overflow: hidden;
+    border-radius: var(--gp-radius);
+}
+
+.gridify-plus-gallery__img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Image shape. "Original" keeps each image's own proportions. */
+
+.gridify-plus-gallery--shape-1-1 { --gp-ratio: 1 / 1; }
+.gridify-plus-gallery--shape-4-3 { --gp-ratio: 4 / 3; }
+.gridify-plus-gallery--shape-3-2 { --gp-ratio: 3 / 2; }
+.gridify-plus-gallery--shape-16-9 { --gp-ratio: 16 / 9; }
+.gridify-plus-gallery--shape-3-4 { --gp-ratio: 3 / 4; }
+
+.gridify-plus-gallery:not(.gridify-plus-gallery--shape-original) .gridify-plus-gallery__media {
+    aspect-ratio: var(--gp-ratio);
+}
+
+.gridify-plus-gallery:not(.gridify-plus-gallery--shape-original) .gridify-plus-gallery__img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Grid: first image large. Spans every column, so it works at any column count. */
+
+.gridify-plus-gallery--featured .gridify-plus-gallery__item:first-child {
+    grid-column: 1 / -1;
+}
+
+.gridify-plus-gallery--featured .gridify-plus-gallery__item:first-child .gridify-plus-gallery__media {
+    aspect-ratio: 16 / 9;
+}
+
+.gridify-plus-gallery--featured .gridify-plus-gallery__item:first-child .gridify-plus-gallery__img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Masonry: images keep their proportions and stack in columns. */
+
+.gridify-plus-gallery--masonry {
+    display: block;
+    columns: var(--gp-columns);
+    column-gap: var(--gp-gap);
+}
+
+.gridify-plus-gallery--masonry .gridify-plus-gallery__item {
+    break-inside: avoid;
+    margin-block-end: var(--gp-gap);
+}
+
+/* Justified rows: every row fills the full width at about the chosen height. */
+
+.gridify-plus-gallery--justified {
+    --gp-row-h: 220px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.gridify-plus-gallery--justified .gridify-plus-gallery__item {
+    --gp-r: 1;
+    flex: var(--gp-r) 1 calc(var(--gp-row-h) * var(--gp-r));
+}
+
+.gridify-plus-gallery--justified .gridify-plus-gallery__media {
+    aspect-ratio: var(--gp-r);
+    /* A row with only a few narrow images would otherwise stretch very tall.
+       Past this height the images are cropped a little instead. */
+    max-height: calc(var(--gp-row-h) * 1.5);
+}
+
+.gridify-plus-gallery--justified .gridify-plus-gallery__img {
+    height: 100%;
+    object-fit: cover;
+}
+
+/* An invisible filler takes the spare room, so a short last row is not blown up. */
+.gridify-plus-gallery--last-left::after {
+    content: "";
+    flex: 1000000 1 0;
+}
+
+/* Photo frame: white border like an instant print, slightly tilted. */
+
+.gridify-plus-gallery--framed .gridify-plus-gallery__item {
+    padding: 10px 10px 14px;
+    background: #fff;
+    color: #222;
+    border-radius: var(--gp-radius);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+    transition: transform 0.2s ease;
+}
+
+.gridify-plus-gallery--framed .gridify-plus-gallery__item:nth-child(odd) { transform: rotate(-1.5deg); }
+.gridify-plus-gallery--framed .gridify-plus-gallery__item:nth-child(even) { transform: rotate(1.2deg); }
+.gridify-plus-gallery--framed .gridify-plus-gallery__item:nth-child(3n) { transform: rotate(0.6deg); }
+
+.gridify-plus-gallery--framed .gridify-plus-gallery__item:hover {
+    z-index: 1;
+    transform: none;
+}
+
+.gridify-plus-gallery--framed.gridify-plus-gallery--caption-over .gridify-plus-gallery__caption,
+.gridify-plus-gallery--framed.gridify-plus-gallery--caption-hover .gridify-plus-gallery__caption {
+    inset: auto 10px 14px;
+}
+
+/* Captions */
+
+.gridify-plus-gallery__caption {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--gp-caption-color, inherit);
+    line-height: 1.4;
+}
+
+.gridify-plus-gallery__title,
+.gridify-plus-gallery__text {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--gp-caption-lines);
+    line-clamp: var(--gp-caption-lines);
+    overflow-wrap: anywhere;
+}
+
+.gridify-plus-gallery__title {
+    font-weight: 600;
+}
+
+.gridify-plus-gallery__text {
+    font-size: 0.875em;
+    opacity: 0.85;
+}
+
+.gridify-plus-gallery--caption-below .gridify-plus-gallery__caption {
+    padding-block: var(--gp-caption-pad) 0;
+}
+
+.gridify-plus-gallery--caption-over .gridify-plus-gallery__caption,
+.gridify-plus-gallery--caption-hover .gridify-plus-gallery__caption {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    padding: var(--gp-caption-pad);
+    color: var(--gp-caption-color, #fff);
+    background: var(--gp-caption-bg, rgba(0, 0, 0, 0.55));
+    border-end-start-radius: var(--gp-radius);
+    border-end-end-radius: var(--gp-radius);
+    /* Clicks pass through to the image link underneath. */
+    pointer-events: none;
+}
+
+.gridify-plus-gallery--caption-hover .gridify-plus-gallery__caption {
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.gridify-plus-gallery--caption-hover .gridify-plus-gallery__item:hover .gridify-plus-gallery__caption,
+.gridify-plus-gallery--caption-hover .gridify-plus-gallery__item:focus-within .gridify-plus-gallery__caption {
+    opacity: 1;
+}
+
+/* No hover on touch screens: keep the caption visible. */
+@media (hover: none) {
+    .gridify-plus-gallery--caption-hover .gridify-plus-gallery__caption {
+        opacity: 1;
+    }
+}
+
+/* Editor only: shown until images are chosen. */
+
+.gridify-plus-gallery__placeholder {
+    flex: 1 1 28%;
+    aspect-ratio: 1 / 1;
+    margin-block-end: 0;
+    break-inside: avoid;
+    border-radius: var(--gp-radius);
+    background: rgba(125, 125, 125, 0.18);
+}
+
+.gridify-plus-gallery-empty-note {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 14px;
+    opacity: 0.7;
+}
+
+/* Shown in batches: images waiting for "Load more". */
+
+.gridify-plus-is-queued {
+    display: none !important;
+}
+
+.gridify-plus-more {
+    display: flex;
+    justify-content: center;
+    margin-block-start: 24px;
+}
+
+.gridify-plus-more[hidden] {
+    display: none;
+}
+
+.gridify-plus-more__button {
+    padding: 12px 28px;
+    border: 0;
+    border-radius: var(--gp-more-radius, 30px);
+    background: var(--gp-more-bg, #2b2d42);
+    color: var(--gp-more-color, #edf2f4);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.gridify-plus-more__button:hover {
+    opacity: 0.88;
+}
+
+.gridify-plus-more__button:active {
+    transform: scale(0.98);
+}
+
+.gridify-plus-more__button:focus-visible {
+    outline: 2px solid var(--gp-more-bg, #2b2d42);
+    outline-offset: 2px;
+}
+
+.gridify-plus-more__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Play badge on images that open a video. */
+
+.gridify-plus-gallery__link {
+    position: relative;
+}
+
+.gridify-plus-gallery__play {
+    position: absolute;
+    inset: 0;
+    width: 56px;
+    height: 56px;
+    margin: auto;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.6);
+    pointer-events: none;
+}
+
+.gridify-plus-gallery__play::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 0;
+    height: 0;
+    margin: auto;
+    border-block: 10px solid transparent;
+    /* Physical side on purpose: a play triangle points right in every language. */
+    border-left: 16px solid #fff;
+    transform: translateX(3px);
+}
+
+/* Password form shown in place of a protected gallery. */
+
+.gridify-plus-lock {
+    max-width: 420px;
+    margin-inline: auto;
+    padding: 28px 24px 24px;
+    border: 1px solid rgba(125, 125, 125, 0.3);
+    border-radius: 12px;
+    text-align: center;
+}
+
+/* A padlock, drawn so it takes the theme's text color. */
+.gridify-plus-lock::before {
+    content: "";
+    display: block;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 12px;
+    background: currentColor;
+    opacity: 0.55;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.gridify-plus-lock__intro {
+    margin-block: 0 16px;
+}
+
+.gridify-plus-lock__error {
+    margin-block: 0 12px;
+    color: #b32d2e;
+    font-weight: 600;
+}
+
+.gridify-plus-lock__label {
+    display: block;
+    margin-block-end: 6px;
+    font-weight: 600;
+    text-align: start;
+}
+
+.gridify-plus-lock__row {
+    display: flex;
+    gap: 8px;
+}
+
+.gridify-plus-lock__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(125, 125, 125, 0.5);
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.gridify-plus-lock__input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+}
+
+.gridify-plus-lock__button {
+    flex: 0 0 auto;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 8px;
+    background: #2b2d42;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.gridify-plus-lock__button:hover {
+    opacity: 0.88;
+}
+
+@media (max-width: 420px) {
+    .gridify-plus-lock__row {
+        flex-direction: column;
+    }
+}
+
+/* Shown only to people who can edit, where a shortcode has nothing to show. */
+
+.gridify-plus-notice {
+    margin: 0;
+    padding: 12px 16px;
+    border: 1px dashed rgba(125, 125, 125, 0.6);
+    border-radius: 8px;
+    font-size: 14px;
+    text-align: center;
+}
