@@ -101,6 +101,14 @@
     // Also covers the dialog being closed by the browser itself.
     dialog.addEventListener('close', cleanUp);
     dialog.addEventListener('keydown', onKeydown);
+    // The browser turns Esc into "cancel" as well. When that Esc only closed the
+    // share menu (see onKeydown), the viewer stays open.
+    dialog.addEventListener('cancel', function (event) {
+      if (state.menuClosedByEsc) {
+        state.menuClosedByEsc = false;
+        event.preventDefault();
+      }
+    });
 
     stage.addEventListener('pointerdown', function (event) {
       state.pointerX = event.clientX;
@@ -398,7 +406,15 @@
     var forward = isRtl() ? 'ArrowLeft' : 'ArrowRight';
     var back = isRtl() ? 'ArrowRight' : 'ArrowLeft';
 
-    if (event.key === 'Escape') closeViewer();
+    if (event.key === 'Escape' && !ui.shareMenu.hidden) {
+      // Like any menu, Esc closes the share menu first and goes back to its button.
+      closeShare();
+      ui.share.focus();
+      state.menuClosedByEsc = true;
+      window.setTimeout(function () {
+        state.menuClosedByEsc = false;
+      }, 0);
+    } else if (event.key === 'Escape') closeViewer();
     else if (event.key === forward) step(1);
     else if (event.key === back) step(-1);
     else if (event.key === 'Home') show(0);

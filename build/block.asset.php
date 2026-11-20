@@ -6,8 +6,9 @@
 		'wp-components',
 		'wp-core-data',
 		'wp-data',
+		'wp-element',
 		'wp-i18n',
 		'wp-server-side-render'
 	),
-	'version' => '38255ad44596ec9fb6f3'
+	'version' => 'e4a9e80225eacbf65791'
 );

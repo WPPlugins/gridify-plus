@@ -1,3 +1,10 @@
+= 1.2.1 =
+* New: "Gallery tags" field in the Media Library window. Tag images for the filter bar without opening each image's edit screen.
+* Fix: An autoplaying slider no longer moves on behind an open lightbox, so closing the lightbox returns you to the same slide.
+* Fix: An autoplaying slider stays paused when you come back to the browser tab with the pointer still over it.
+* Fix: The Gridify Plus Gallery block now lists a gallery you just created in another tab, without reloading the editor.
+* Fix: Pressing Esc with the lightbox share menu open closes the menu first, instead of the whole viewer.
+
 = 1.2.0 =
 * New: Image Gallery widget for Elementor, with Grid, Masonry, Justified rows and Slider layouts and six one-click styles.
 * New: Saved galleries that work without Elementor. Build them on the new Gridify Plus admin screen with a live preview, then place them with the `[gridify_gallery]` shortcode, the Gridify Plus Gallery block, or the Saved Gallery widget.

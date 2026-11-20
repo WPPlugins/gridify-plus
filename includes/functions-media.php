@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 
 if ( ! function_exists( 'gridifyplus_attachment_fields' ) ) {
 	/**
-	 * Add the "Gallery video link" and "Gallery link" fields to an image's details.
+	 * Add the "Gallery video link", "Gallery link" and "Gallery tags" fields to an image's details.
 	 *
 	 * @param array<string, array<string, mixed>> $fields Existing fields.
 	 * @param \WP_Post                            $post   Attachment.
@@ -37,6 +37,21 @@ if ( ! function_exists( 'gridifyplus_attachment_fields' ) ) {
 			'helps' => __( 'Where this image leads when a Gridify Plus gallery is set to "Open custom link".', 'gridify-plus' ),
 		);
 
+		// WordPress leaves non-public taxonomies out of the Media Library window, so
+		// the gallery tags get a field there. The full edit screen has its own box.
+		$taxonomy = get_taxonomy( 'gridifyplus_tag' );
+		if ( $taxonomy && current_user_can( $taxonomy->cap->assign_terms ) ) {
+			$names = wp_get_object_terms( $post->ID, 'gridifyplus_tag', array( 'fields' => 'names' ) );
+
+			$fields['gridifyplus_tags'] = array(
+				'label'        => __( 'Gallery tags', 'gridify-plus' ),
+				'input'        => 'text',
+				'value'        => is_wp_error( $names ) ? '' : implode( ', ', $names ),
+				'helps'        => __( 'Separate tags with commas. A gallery\'s filter bar groups images by these tags.', 'gridify-plus' ),
+				'show_in_edit' => false,
+			);
+		}
+
 		return $fields;
 	}
 }
@@ -44,7 +59,7 @@ add_filter( 'attachment_fields_to_edit', 'gridifyplus_attachment_fields', 10, 2 
 
 if ( ! function_exists( 'gridifyplus_save_attachment_fields' ) ) {
 	/**
-	 * Save the "Gallery video link" and "Gallery link" fields.
+	 * Save the "Gallery video link", "Gallery link" and "Gallery tags" fields.
 	 *
 	 * @param array<string, mixed> $post       Attachment data being saved.
 	 * @param array<string, mixed> $attachment Submitted field values.
@@ -62,6 +77,14 @@ if ( ! function_exists( 'gridifyplus_save_attachment_fields' ) ) {
 				update_post_meta( (int) $post['ID'], '_gridifyplus_video', $video );
 			} else {
 				delete_post_meta( (int) $post['ID'], '_gridifyplus_video' );
+			}
+		}
+
+		if ( isset( $attachment['gridifyplus_tags'] ) && is_string( $attachment['gridifyplus_tags'] ) ) {
+			$taxonomy = get_taxonomy( 'gridifyplus_tag' );
+			if ( $taxonomy && current_user_can( $taxonomy->cap->assign_terms ) ) {
+				$names = array_filter( array_map( 'trim', explode( ',', sanitize_text_field( wp_unslash( $attachment['gridifyplus_tags'] ) ) ) ) );
+				wp_set_object_terms( (int) $post['ID'], array_values( $names ), 'gridifyplus_tag' );
 			}
 		}
 

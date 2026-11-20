@@ -1,7 +1,7 @@
 === Gridify Plus – Photo Gallery, Image Gallery, Post Grid & Product Grid ===
 Contributors: wpxero
 Tags: image gallery, photo gallery, lightbox, elementor, post grid
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 Requires PHP: 7.4
 Requires at least: 6.5
 Tested up to: 7.1
@@ -179,6 +179,13 @@ They are kept, so nothing is lost if you reinstall. To remove everything, turn o
 
 == Changelog ==
 
+= 1.2.1 =
+* New: "Gallery tags" field in the Media Library window. Tag images for the filter bar without opening each image's edit screen.
+* Fix: An autoplaying slider no longer moves on behind an open lightbox, so closing the lightbox returns you to the same slide.
+* Fix: An autoplaying slider stays paused when you come back to the browser tab with the pointer still over it.
+* Fix: The Gridify Plus Gallery block now lists a gallery you just created in another tab, without reloading the editor.
+* Fix: Pressing Esc with the lightbox share menu open closes the menu first, instead of the whole viewer.
+
 = 1.2.0 =
 * New: Image Gallery widget for Elementor, with Grid, Masonry, Justified rows and Slider layouts and six one-click styles.
 * New: Saved galleries that work without Elementor. Build them on the new Gridify Plus admin screen with a live preview, then place them with the `[gridify_gallery]` shortcode, the Gridify Plus Gallery block, or the Saved Gallery widget.
@@ -214,6 +221,9 @@ They are kept, so nothing is lost if you reinstall. To remove everything, turn o
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.1 =
+Fixes the slider moving on behind the lightbox and adds a "Gallery tags" field to the Media Library window. Safe drop-in update.
 
 = 1.2.0 =
 Adds image galleries, lightbox, albums and more. Existing Post Grid and Product Grid widgets keep working unchanged. Elementor is no longer required.

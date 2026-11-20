@@ -182,6 +182,9 @@
     function start() {
       stop();
       if (userPaused || document.hidden || pageCount() < 2) return;
+      // An image open in the lightbox covers the slider: moving on behind it would
+      // leave the visitor somewhere else when they close it.
+      if (document.documentElement.classList.contains('gridify-plus-lightbox-open')) return;
       timer = window.setInterval(function () {
         if (!options.loop && currentPage() === pageCount() - 1) {
           stop();
@@ -201,13 +204,24 @@
       });
       nav.appendChild(toggle);
 
+      var hovered = false;
       if (options.pause) {
-        wrapper.addEventListener('mouseenter', stop);
-        wrapper.addEventListener('mouseleave', start);
+        wrapper.addEventListener('mouseenter', function () {
+          hovered = true;
+          stop();
+        });
+        wrapper.addEventListener('mouseleave', function () {
+          hovered = false;
+          start();
+        });
       }
       wrapper.addEventListener('focusin', stop);
       wrapper.addEventListener('focusout', start);
-      document.addEventListener('visibilitychange', start);
+      // Coming back to the tab with the pointer still over the slider keeps it paused.
+      document.addEventListener('visibilitychange', function () {
+        if (hovered) stop();
+        else start();
+      });
       start();
     }
 
