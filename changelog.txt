@@ -1,3 +1,7 @@
+= 1.2.2 =
+* Compatibility: declared compatible with the WooCommerce Cart and Checkout blocks, so WooCommerce no longer lists Gridify Plus as a possibly incompatible extension.
+* Tested with WordPress 7.1, WooCommerce 11.3 and Elementor 4.4.
+
 = 1.2.1 =
 * New: "Gallery tags" field in the Media Library window. Tag images for the filter bar without opening each image's edit screen.
 * Fix: An autoplaying slider no longer moves on behind an open lightbox, so closing the lightbox returns you to the same slide.

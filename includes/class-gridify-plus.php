@@ -46,6 +46,8 @@ final class GridifyPlus {
 	public function declare_hpos_compatibility() {
 		if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
 			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', GRIDIFYPLUS_FILE, true );
+			// The product grid links to products and uses WooCommerce's own add-to-cart; it never touches the cart or checkout pages.
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', GRIDIFYPLUS_FILE, true );
 		}
 	}
 
