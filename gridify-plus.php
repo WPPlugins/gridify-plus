@@ -3,9 +3,9 @@
  * Plugin Name: Gridify Plus – Photo Gallery, Image Gallery, Post Grid & Product Grid
  * Plugin URI: https://wordpress.org/plugins/gridify-plus/
  * Description: Image galleries, post grids and WooCommerce product grids — responsive layouts, lightbox, filters and sliders. Use the shortcode anywhere, or the Elementor widgets.
- * Version: 1.2.2
+ * Version: 1.2.3
  * Requires at least: 6.5
- * Tested up to: 7.1
+ * Tested up to: 7.2
  * Requires PHP: 7.4
  * Author: WPXERO
  * Author URI: https://wpxero.com/gridify-plus/
@@ -24,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GRIDIFYPLUS_VERSION', '1.2.2' );
+define( 'GRIDIFYPLUS_VERSION', '1.2.3' );
 define( 'GRIDIFYPLUS_FILE', __FILE__ );
 define( 'GRIDIFYPLUS_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GRIDIFYPLUS_URL', plugin_dir_url( __FILE__ ) );

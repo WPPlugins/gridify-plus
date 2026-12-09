@@ -1,3 +1,6 @@
+= 1.2.3 =
+* Tested with WordPress 7.2.
+
 = 1.2.2 =
 * Compatibility: declared compatible with the WooCommerce Cart and Checkout blocks, so WooCommerce no longer lists Gridify Plus as a possibly incompatible extension.
 * Tested with WordPress 7.1, WooCommerce 11.3 and Elementor 4.4.

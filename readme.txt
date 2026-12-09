@@ -1,10 +1,10 @@
 === Gridify Plus – Photo Gallery, Image Gallery, Post Grid & Product Grid ===
 Contributors: wpxero
 Tags: image gallery, photo gallery, lightbox, elementor, post grid
-Stable tag: 1.2.2
+Stable tag: 1.2.3
 Requires PHP: 7.4
 Requires at least: 6.5
-Tested up to: 7.1
+Tested up to: 7.2
 WC requires at least: 8.0
 WC tested up to: 10.8
 License: GPLv3 or later
@@ -179,6 +179,9 @@ They are kept, so nothing is lost if you reinstall. To remove everything, turn o
 
 == Changelog ==
 
+= 1.2.3 =
+* Tested with WordPress 7.2.
+
 = 1.2.2 =
 * Compatibility: declared compatible with the WooCommerce Cart and Checkout blocks, so WooCommerce no longer lists Gridify Plus as a possibly incompatible extension.
 * Tested with WordPress 7.1, WooCommerce 11.3 and Elementor 4.4.
@@ -225,6 +228,9 @@ They are kept, so nothing is lost if you reinstall. To remove everything, turn o
 * Initial release.
 
 == Upgrade Notice ==
+
+= 1.2.3 =
+Compatibility update for WordPress 7.2. Safe drop-in update.
 
 = 1.2.2 =
 Compatibility update for WooCommerce 11.3, Elementor 4.4 and WordPress 7.1. Safe drop-in update.
